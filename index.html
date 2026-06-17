@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>空間網格行事曆 (午夜潛艇)</title>
+    <style>
+        :root {
+            --bg-base: #0b0d11;        /* 極致深黑底色 */
+            --panel-bg: #12151c;       /* 潛艇內部艙體灰 */
+            --border-color: #1e2330;   /* 微弱的結構線條 */
+            --text-main: #67748f;      /* 壓低的儀表板灰字 */
+            --text-bright: #93b1e6;    /* 冰藍色突出文字 */
+            --accent-color: #171c26;   /* 暗流結構色 */
+            --highlight: #3d71cc;      /* 深海聲納藍 */
+            --weekend-bg: #0e1116;     /* 周末加深 */
+            --io-color: #5275a1;       /* 沉穩藍灰色備份 */
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "PingFang TC", "Microsoft JhengHei", -apple-system, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .calendar-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--panel-bg);
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            padding: 25px;
+        }
+
+        .calendar-control-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav-group, .io-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .calendar-control-panel h2 {
+            margin: 0;
+            font-size: 1.6rem;
+            color: var(--text-bright);
+            font-weight: 400;
+            letter-spacing: 1.5px;
+        }
+
+        .action-trigger {
+            background: var(--accent-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-bright);
+            padding: 8px 18px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .action-trigger:hover {
+            background: var(--highlight);
+            border-color: var(--highlight);
+            color: #0b0d11;
+        }
+
+        .io-trigger {
+            background: transparent;
+            border: 1px solid var(--io-color);
+            color: var(--io-color);
+            padding: 8px 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .io-trigger:hover {
+            background: var(--io-color);
+            color: #0b0d11;
+        }
+
+        #import-file-input {
+            display: none;
+        }
+
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 1px;
+            background-color: var(--border-color);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .grid-header-cell {
+            background-color: var(--accent-color);
+            color: var(--text-bright);
+            text-align: center;
+            padding: 12px 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .matrix-day-node {
+            background: var(--panel-bg);
+            min-height: 140px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .matrix-day-node.weekend {
+            background-color: var(--weekend-bg);
+        }
+
+        .matrix-day-node.inactive-zone {
+            opacity: 0.2;
+        }
+
+        .node-index {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-bright);
+            margin-bottom: 8px;
+        }
+
+        .node-content-flow {
+            width: 100%;
+            flex-grow: 1;
+            border: none;
+            resize: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.85rem;
+            color: #8da1c4;
+            line-height: 1.5;
+            outline: none;
+            padding: 5px;
+            border-radius: 4px;
+            transition: background 0.2s ease;
+        }
+
+        .node-content-flow:focus {
+            background: rgba(147, 177, 230, 0.04);
+            color: #b0c9f7;
+        }
+
+        .system-observer-bar {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #343d4f;
+            text-align: right;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calendar-wrapper">
+    <div class="calendar-control-panel">
+        <div class="nav-group">
+            <button class="action-trigger" onclick="stepMonth(-1)">◀ 溯往</button>
+            <h2 id="timeline-indicator">2026 年 06 月</h2>
+            <button class="action-trigger" onclick="stepMonth(1)">趨前 ▶</button>
+        </div>
+        
+        <div class="io-group">
+            <button class="io-trigger" onclick="exportDataData流()">↓ 備份導出</button>
+            <button class="io-trigger" onclick="document.getElementById('import-file-input').click()">↑ 載入匯入</button>
+            <input type="file" id="import-file-input" accept=".json" onchange="importData流(event)">
+        </div>
+    </div>
+
+    <div class="matrix-grid" id="matrix-grid"></div>
+    <div class="system-observer-bar" id="observer-log">系統狀態：數據鏈路已就緒</div>
+</div>
+
+<script>
+    let anchorTimeline = new Date();
+    executeMatrixRender(anchorTimeline);
+
+    function executeMatrixRender(targetDate) {
+        const targetYear = targetDate.getFullYear();
+        const targetMonth = targetDate.getMonth(); 
+        document.getElementById('timeline-indicator').textContent = `${targetYear} 年 ${String(targetMonth + 1).padStart(2, '0')} 月`;
+        const gridContainer = document.getElementById('matrix-grid');
+        gridContainer.innerHTML = ''; 
+
+        const sequenceLabels = ['日', '一', '二', '三', '四', '五', '六'];
+        sequenceLabels.forEach(label => {
+            const headerNode = document.createElement('div');
+            headerNode.className = 'grid-header-cell';
+            headerNode.textContent = label;
+            gridContainer.appendChild(headerNode);
+        });
+
+        const initialPivot = new Date(targetYear, targetMonth, 1);
+        const terminalPivot = new Date(targetYear, targetMonth + 1, 0);
+        const leadingVacantCount = initialPivot.getDay(); 
+        const maxDaysInMonth = terminalPivot.getDate();    
+        const previousMonthTerminalDay = new Date(targetYear, targetMonth, 0).getDate();
+
+        for (let i = leadingVacantCount - 1; i >= 0; i--) { generateDayNode(targetYear, targetMonth - 1, previousMonthTerminalDay - i, true); }
+        for (let currentDay = 1; currentDay <= maxDaysInMonth; currentDay++) { generateDayNode(targetYear, targetMonth, currentDay, false); }
+        const currentTotalOccupied = leadingVacantCount + maxDaysInMonth;
+        const trailingVacantCount = (7 - (currentTotalOccupied % 7)) % 7;
+        for (let currentDay = 1; currentDay <= trailingVacantCount; currentDay++) { generateDayNode(targetYear, targetMonth + 1, currentDay, true); }
+    }
+
+    function generateDayNode(year, month, day, isExternalZone) {
+        const gridContainer = document.getElementById('matrix-grid');
+        const nodeDate = new Date(year, month, day);
+        const storageIdentityKey = `${nodeDate.getFullYear()}-${String(nodeDate.getMonth() + 1).padStart(2, '0')}-${String(nodeDate.getDate()).padStart(2, '0')}`;
+        const cellNode = document.createElement('div');
+        cellNode.className = 'matrix-day-node';
+        if (isExternalZone) cellNode.classList.add('inactive-zone');
+        if (nodeDate.getDay() === 0 || nodeDate.getDay() === 6) cellNode.classList.add('weekend');
+
+        const indexLabel = document.createElement('div');
+        indexLabel.className = 'node-index';
+        indexLabel.textContent = day;
+        cellNode.appendChild(indexLabel);
+
+        const textFlowArea = document.createElement('textarea');
+        textFlowArea.className = 'node-content-flow';
+        textFlowArea.placeholder = '...';
+        const cachedPayload = localStorage.getItem(storageIdentityKey);
+        if (cachedPayload) textFlowArea.value = cachedPayload;
+
+        textFlowArea.addEventListener('input', () => { localStorage.setItem(storageIdentityKey, textFlowArea.value); updateLogSystem('變更寫入中...'); });
+        textFlowArea.addEventListener('blur', () => { updateLogSystem('所有本機資料已同步'); });
+        cellNode.appendChild(textFlowArea);
+        gridContainer.appendChild(cellNode);
+    }
+
+    function stepMonth(vector) { anchorTimeline.setMonth(anchorTimeline.getMonth() + vector); executeMatrixRender(anchorTimeline); }
+    function exportDataData流() {
+        const dataSnapshot = {};
+        for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (/^\d{4}-\d{2}-\d{2}$/.test(key)) dataSnapshot[key] = localStorage.getItem(key);
+        }
+        const blob = new Blob([JSON.stringify(dataSnapshot, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `calendar_backup_${new Date().toISOString().slice(0,10)}.json`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+        updateLogSystem('備份檔案已成功導出');
+    }
+
+    function importData流(event) {
+        const file = event.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const parsedData = JSON.parse(e.target.result);
+                Object.keys(parsedData).forEach(key => { if (/^\d{4}-\d{2}-\d{2}$/.test(key)) localStorage.setItem(key, parsedData[key]); });
+                executeMatrixRender(anchorTimeline); updateLogSystem('外部數據已成功還原');
+            } catch (err) { alert('檔案格式錯誤。'); }
+        };
+        reader.readAsText(file); event.target.value = '';
+    }
+
+    let logTimer;
+    function updateLogSystem(msg) {
+        const log = document.getElementById('observer-log'); log.textContent = `系統狀態：${msg}`;
+        clearTimeout(logTimer); if (msg !== '所有本機資料已同步') { logTimer = setTimeout(() => { log.textContent = '系統狀態：監聽中'; }, 2000); }
+    }
+</script>
+</body>
+</html>
