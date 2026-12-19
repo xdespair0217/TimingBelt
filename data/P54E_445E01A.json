@@ -1,0 +1,14 @@
+{
+  "docCode": "P54E_445E01A",
+  "serviceBoxRef": "P54E 4 45E01A",
+  "title": "真空幫浦",
+  "vehicle": "PEUGEOT 408 (P54)",
+  "engine": "EB2ADTS",
+  "imageFile": "images/P54E_445E01A.png",
+  "sourcePdf": "raw_pdfs/408 (P54) - P54E 4 45E01A - 真空幫浦.pdf",
+  "parts": [
+    { "pos": "01", "partNo": "9812133880", "name": "機械真空幫浦（多供應商幾何差異）", "qty": 1, "type": "diff", "diff": true, "note": "【1.2L 跨車型差異】408 (P54) 為 9812133880（圖面標註：多個供應商，須考慮幾何差異）；2008 (A94F) 為 9812535980 / RP 9827166480。" },
+    { "pos": "02", "partNo": "9835543580", "altPartNo": "9801728380", "name": "真空幫浦密封墊片（依 BOSCH / 非 BOSCH 區分）", "qty": 1, "type": "diff", "diff": true, "note": "【1.2L 高風險雙規格防呆】Service Box 明載兩種墊片：用於 BOSCH 真空泵 → 9835543580；BOSCH 真空幫浦除外 → 9801728380。領料前必看實車泵體廠牌與外型！" },
+    { "pos": "70", "partNo": "692569", "name": "(MUL) 凸緣螺栓（DIAM 6X100-30）", "qty": 3, "type": "std", "diff": false, "note": "與 2008 (A94F) 共用，單車 3 支。" }
+  ]
+}

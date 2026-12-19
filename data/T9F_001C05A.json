@@ -1,0 +1,23 @@
+{
+  "docCode": "T9F_001C05A",
+  "serviceBoxRef": "T9F 0 01C05A",
+  "title": "汽缸本體活塞",
+  "vehicle": "PEUGEOT 308 (T9)",
+  "engine": "EB2DTS",
+  "imageFile": "images/T9F_001C05A.png",
+  "sourcePdf": "raw_pdfs/308 (T9) - T9F 0 01C05A - 汽缸本體活塞.pdf",
+  "parts": [
+    { "pos": "01", "partNo": "1610745380", "name": "缸體", "qty": 1, "type": "std", "diff": false, "note": "與 2008 (A94F) 共用（408 P54 為 9812003880）。" },
+    { "pos": "02", "partNo": "9676231880", "name": "汽缸體堵蓋（直徑 42.2 高 11.7）", "qty": 1, "type": "std", "diff": false, "note": "三車共用。" },
+    { "pos": "04", "partNo": "9809880480", "name": "主軸承蓋螺栓（雙六角頭 M9X1,25-75,2）", "qty": 8, "type": "std", "diff": false, "note": "三車共用，單車 8 支。" },
+    { "pos": "05", "partNo": "023308", "name": "汽缸蓋碗形堵蓋（25）", "qty": 2, "type": "std", "diff": false, "note": "三車共用，單車 2 個。" },
+    { "pos": "06", "partNo": "9676231580", "name": "汽缸體堵蓋（直徑 77.85 高 10.4）", "qty": 1, "type": "std", "diff": false, "note": "三車共用。" },
+    { "pos": "07", "partNo": "9833629380", "altPartNo": "9675538580", "name": "汽缸體蓋板", "qty": 1, "type": "std", "diff": false, "note": "原件 9675538580，RP 現行料號 9833629380（三車共用）。" },
+    { "pos": "08", "partNo": "030713", "name": "(MUL) 凸緣螺栓（直徑 6X100-18）", "qty": 4, "type": "std", "diff": false, "note": "三車共用，單車 4 支。" },
+    { "pos": "09", "partNo": "9676231780", "altPartNo": "1609587680", "name": "汽缸體蓋板（總成）", "tip": "建議換總成（蓋板＋墊片）；若總成沒貨可單換 POS 10 墊片 1609587680", "qty": 1, "type": "std", "diff": false, "note": "【領料建議】建議優先更換整個總成（塑膠蓋板＋墊片 9676231780）；若總成沒貨，可改單獨更換 POS 10 墊片 1609587680（RP 9814639380）。" },
+    { "pos": "10", "partNo": "1609587680", "altPartNo": "9814639380", "name": "蓋板密封墊（單片）", "tip": "POS 09 總成沒貨時，可單獨更換此墊片", "qty": 1, "type": "std", "diff": false, "note": "【領料建議】原則上建議優先換 POS 09 蓋板總成 9676231780；若總成沒貨時，可改單獨更換此片密封墊（原件 1609587680，RP 9814639380）。" },
+    { "pos": "11", "partNo": "1613176980", "altPartNo": "9814638580", "name": "引擎蓋板密封墊", "qty": 1, "type": "std", "diff": false, "note": "原件 1613176980，RP 9814638580。" },
+    { "pos": "70", "partNo": "7903301105", "name": "螺絲（M6X100 LG35）", "qty": 4, "type": "std", "diff": false, "note": "三車共用，單車 4 支。" },
+    { "pos": "71", "partNo": "696836", "name": "(MUL) 銷子（14X20）", "qty": 2, "type": "std", "diff": false, "note": "三車共用，單車 2 個。" }
+  ]
+}

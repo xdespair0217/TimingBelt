@@ -1,0 +1,121 @@
+﻿{
+    "docCode":  "T9F_112A05A",
+    "serviceBoxRef":  "T9F 1 12A05A",
+    "title":  "水泵襯墊出水管",
+    "vehicle":  "PEUGEOT 308 (T9)",
+    "engine":  "EB2DTS",
+    "imageFile":  "images/T9F_112A05A.png",
+    "sourcePdf":  "raw_pdfs/308 (T9) - T9F 1 12A05A - 水泵襯墊出水管.pdf",
+    "parts":  [
+                  {
+                      "pos":  "01",
+                      "partNo":  "9846882380",
+                      "altPartNo":  "1697845980",
+                      "name":  "水泵浦",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "note":  "原件 9803094380，RP 現行料號 9846882380；PSA 經濟件 1697845980（三車共用）。"
+                  },
+                  {
+                      "pos":  "02",
+                      "partNo":  "9846882680",
+                      "altPartNo":  "9803319380",
+                      "name":  "水泵浦密封墊",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "note":  "原件 9803319380，RP 現行料號 9846882680（三車共用）。"
+                  },
+                  {
+                      "pos":  "03",
+                      "partNo":  "9807502380",
+                      "name":  "引擎進水總管",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "note":  "與 2008 (A94F) 共用（Service Box 備註：LE-2020）。"
+                  },
+                  {
+                      "pos":  "04",
+                      "partNo":  "6503318580",
+                      "name":  "水泵皮帶",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "note":  "【設變沿革備忘】現行總代理新料號為 6503318580（1.2L 全車系共用標準件）；歷史舊料號：9675874180（2025-06 停售）→ 1692660480（2026-10 停售），保留紀錄供日後查核或改回時對照。"
+                  },
+                  {
+                      "pos":  "05",
+                      "partNo":  "9801727580",
+                      "name":  "引擎進水管密封墊（內徑 32）",
+                      "qty":  2,
+                      "type":  "std",
+                      "diff":  false,
+                      "note":  "三車共用，單車 2 條。"
+                  },
+                  {
+                      "pos":  "08",
+                      "partNo":  "9802017680",
+                      "name":  "冷卻液幫浦固定板",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "note":  "三車共用。"
+                  },
+                  {
+                      "pos":  "09",
+                      "partNo":  "030713",
+                      "name":  "(MUL) 凸緣螺栓（直徑 6X100-18）",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "note":  "三車共用。"
+                  },
+                  {
+                      "pos":  "10",
+                      "partNo":  "9807341480",
+                      "name":  "渦輪增壓器冷卻液泵",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "note":  "與 2008 (A94F) 共用（408 P54 為 9814099080）。"
+                  },
+                  {
+                      "pos":  "11",
+                      "partNo":  "037663",
+                      "name":  "渦輪增壓器支架螺柱（M8X125-45）",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "note":  "規格：M8X125-45（2008/408 為 0341P7 L46）。"
+                  },
+                  {
+                      "pos":  "12",
+                      "partNo":  "450343",
+                      "name":  "(MUL) 凸緣螺母（M8X125-8-13）",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "note":  "三車共用。"
+                  },
+                  {
+                      "pos":  "70",
+                      "partNo":  "692569",
+                      "name":  "(MUL) 凸緣螺栓（直徑 6X100-30）",
+                      "qty":  6,
+                      "type":  "std",
+                      "diff":  false,
+                      "note":  "三車共用，單車 6 支。"
+                  },
+                  {
+                      "pos":  "73",
+                      "partNo":  "6925P2",
+                      "name":  "(MUL) 凸緣螺栓（直徑 8X125-25）",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "note":  "三車共用。"
+                  }
+              ]
+}

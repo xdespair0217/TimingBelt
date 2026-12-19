@@ -1,0 +1,21 @@
+{
+  "docCode": "A94F_002A04A",
+  "serviceBoxRef": "A94F 0 02A04A",
+  "title": "汽缸蓋 - 罩",
+  "vehicle": "PEUGEOT 2008 (A94F)",
+  "engine": "EB2DT",
+  "imageFile": "images/A94F_002A04A.png",
+  "sourcePdf": "raw_pdfs/2008 (A94F) - A94F 0 02A04A - 汽缸蓋 - 罩.pdf",
+  "parts": [
+    { "pos": "01", "partNo": "1610759680", "name": "新汽缸蓋總成件（帶氣門）", "qty": 1, "type": "diff", "diff": true, "note": "【1.2L 跨車型差異】2008 (A94F) 為 1610759680；408 (P54) 為 1623199180。" },
+    { "pos": "02", "partNo": "9804617380", "name": "汽缸墊", "qty": 1, "type": "diff", "diff": true, "note": "【1.2L 跨車型差異】2008 (A94F) 為 9804617380；408 (P54) 為 9814762880。" },
+    { "pos": "03", "partNo": "1608378180", "name": "汽缸蓋固定組件", "qty": 1, "type": "std", "diff": false, "note": "含 C + D + E + 4，與 408 (P54) 共用。" },
+    { "pos": "04", "partNo": "1608737980", "name": "汽缸蓋螺栓墊片（直徑 10X22 EP.4）", "qty": 8, "type": "std", "diff": false, "note": "與 408 (P54) 共用，單車 8 片。" },
+    { "pos": "09", "partNo": "9670657380", "name": "彈性銷（13X15）", "qty": 2, "type": "std", "diff": false, "note": "與 408 (P54) 共用，單車 2 個。" },
+    { "pos": "11", "partNo": "9803576680", "name": "機油單向閥", "qty": 1, "type": "std", "diff": false, "note": "與 408 (P54) 共用。" },
+    { "pos": "12", "partNo": "023469", "name": "汽缸蓋碗形堵蓋（28）", "qty": 2, "type": "std", "diff": false, "note": "與 408 (P54) 共用，單車 2 個。" },
+    { "pos": "13", "partNo": "9644862280", "name": "(MUL) 凸緣螺栓（M6X100 LG35）", "qty": 12, "type": "std", "diff": false, "note": "與 408 (P54) 共用，單車 12 支。" },
+    { "pos": "14", "partNo": "9814450680", "altPartNo": "1684449680", "name": "汽缸蓋膨脹塞", "qty": 2, "type": "std", "diff": false, "note": "原廠 Service Box 料號 9814450680（與 408 P54 完全共用）；既有庫存表另記為 1684449680，單車 2 個。" },
+    { "pos": "70", "partNo": "692569", "name": "(MUL) 凸緣螺栓（直徑 6X100-30）", "qty": 18, "type": "std", "diff": false, "note": "與 408 (P54) 共用，單車 18 支。" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "docCode": "P24E_445E10A",
+  "serviceBoxRef": "P24E 4 45E10A",
+  "title": "真空幫浦",
+  "vehicle": "PEUGEOT 2008 (P24E)",
+  "engine": "EB2ADTX",
+  "imageFile": "images/P24E_445E10A.png",
+  "sourcePdf": "raw_pdfs/2008 (P24E) - P24E 4 45E10A - 真空幫浦.pdf",
+  "parts": [
+    { "pos": "01", "partNo": "9812133880", "name": "機械真空幫浦（多供應商幾何差異）", "qty": 1, "type": "diff", "diff": true, "note": "與 408 (P54) 共用，圖面明載：有多個供應商，零件幾何尺寸上有差異。" },
+    { "pos": "02", "partNo": "9835543580", "altPartNo": "9801728380", "name": "真空幫浦密封墊片（BOSCH / 非 BOSCH）", "tip": "⚠ 實務最高頻差異！必核對 BOSCH (9835543580) vs 非 BOSCH (9801728380)", "qty": 1, "type": "diff", "diff": true, "note": "【1.2L 實務最高頻差異件】Service Box 明載兩種墊片：用於 BOSCH 真空泵 → 9835543580；BOSCH 真空幫浦除外 → 9801728380。領料前務必核對實車泵體！" },
+    { "pos": "70", "partNo": "692569", "name": "(MUL) 凸緣螺栓（DIAM 6X100-30）", "qty": 3, "type": "std", "diff": false, "note": "全系共用，單車 3 支。" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "docCode": "A9F_445E03B",
+  "serviceBoxRef": "A9F 4 45E03B",
+  "title": "真空幫浦",
+  "vehicle": "PEUGEOT 208 (A9F)",
+  "engine": "EB2DT",
+  "imageFile": "images/A9F_445E03B.png",
+  "sourcePdf": "raw_pdfs/208 - A9F 4 45E03B - 真空幫浦.pdf",
+  "parts": [
+    { "pos": "01", "partNo": "9812535980", "altPartNo": "9827166480", "name": "機械真空幫浦", "qty": 1, "type": "std", "diff": false, "note": "含 A + 2；原件 9812535980，RP 現行料號 9827166480（與 2008 / 308 共用）。" },
+    { "pos": "02", "partNo": "9801728380", "altPartNo": "9835543580", "name": "真空幫浦密封墊片", "qty": 1, "type": "diff", "diff": true, "note": "【1.2L 雙規格防呆】本圖標示 9801728380（非 BOSCH 泵）；若實車為 BOSCH 真空泵則用 9835543580，領料前務必核對實車！" },
+    { "pos": "70", "partNo": "692569", "name": "(MUL) 凸緣螺栓（直徑 6X100-30）", "qty": 3, "type": "std", "diff": false, "note": "四車共用，單車 3 支。" }
+  ]
+}

@@ -1,0 +1,133 @@
+﻿{
+    "docCode":  "P24E_TIMING_11",
+    "serviceBoxRef":  "新2008 EB2ADTX 整合清單",
+    "title":  "2008 (P24E) EB2ADTX 正時皮帶 11 項料號",
+    "vehicle":  "PEUGEOT 2008 (P24E)",
+    "engine":  "EB2ADTX",
+    "imageFile":  "images/P24E_008A03A.png",
+    "parts":  [
+                  {
+                      "pos":  "01",
+                      "partNo":  "1654516080",
+                      "name":  "正時皮帶總成（6+7+8 套件）",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "diagramCode":  "P24E_008A03A",
+                      "diagramPos":  "13",
+                      "note":  "1.2L 濕式正時皮帶主套件（全系共用標準件）；更換時建議同步檢查機油油底殼吸油管濾網。"
+                  },
+                  {
+                      "pos":  "02",
+                      "partNo":  "9835304280",
+                      "name":  "曲軸油封",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "diagramCode":  "P24E_005A01B",
+                      "diagramPos":  "04",
+                      "note":  "全系完全共用。拆裝曲軸皮帶盤時建議同步檢查或更換。"
+                  },
+                  {
+                      "pos":  "03",
+                      "partNo":  "9835543580",
+                      "altPartNo":  "9801728380",
+                      "name":  "真空泵墊片（BOSCH / 非 BOSCH 雙規格）",
+                      "tip":  "⚠ 實務最高頻差異！必核對 BOSCH (9835543580) vs 非 BOSCH (9801728380)",
+                      "qty":  1,
+                      "type":  "diff",
+                      "diff":  true,
+                      "diagramCode":  "P24E_445E10A",
+                      "diagramPos":  "02",
+                      "note":  "【1.2L 實務最高頻差異件】P24E 4 45E10A 明載多供應商幾何差異：BOSCH 真空泵用 9835543580；非 BOSCH 真空泵用 9801728380，領料前務必核對實車！"
+                  },
+                  {
+                      "pos":  "04",
+                      "partNo":  "9676231780",
+                      "altPartNo":  "1609587680",
+                      "name":  "汽缸體蓋板（總成）",
+                      "tip":  "建議換總成（蓋板＋墊片）；若總成沒貨可單換 POS 10 墊片 1609587680 / 9814639380",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "diagramCode":  "P24E_001C03A",
+                      "diagramPos":  "09",
+                      "note":  "【領料建議】建議優先更換整個總成（塑膠蓋板＋墊片 9676231780，POS 09）；若總成沒貨，可改單獨更換 POS 10 墊片 1609587680（RP 現行料號 9814639380）。"
+                  },
+                  {
+                      "pos":  "05",
+                      "partNo":  "9731AQ",
+                      "name":  "密封膠",
+                      "qty":  1,
+                      "type":  "chem",
+                      "diff":  false,
+                      "note":  "原廠指定油底殼/接合面密封膠（通用化學耗材，無對應爆炸圖）。"
+                  },
+                  {
+                      "pos":  "06",
+                      "partNo":  "9817643380",
+                      "altPartNo":  "9802595980",
+                      "name":  "油汽分離器密封件（無橋接）",
+                      "tip":  "⚠ 實務最高頻差異！必核對 有橋接 (9802595980) vs 無橋接 (9817643380)",
+                      "qty":  1,
+                      "type":  "diff",
+                      "diff":  true,
+                      "diagramCode":  "P24E_111A42B",
+                      "diagramPos":  "03",
+                      "note":  "【1.2L 實務最高頻差異件】二代 2008 (P24E) 與 408 (P54) 為「無橋接 9817643380」；舊世代 2008 (A94F) / 308 (T9) / 208 (A9F) 為「有橋接 9802595980」，領料前務必核對實車！"
+                  },
+                  {
+                      "pos":  "07",
+                      "partNo":  "6503318580",
+                      "name":  "水泵皮帶",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "diagramCode":  "P24E_112A03A",
+                      "diagramPos":  "04",
+                      "note":  "【設變沿革備忘】現行總代理新料號為 6503318580（1.2L 全車系共用標準件）；歷史舊料號：9675874180（2025-06 停售）→ 1692660480（2026-10 停售），保留紀錄供日後查核或改回時對照。"
+                  },
+                  {
+                      "pos":  "08",
+                      "partNo":  "1636264180",
+                      "name":  "煞車清洗劑 (600ML)",
+                      "qty":  3,
+                      "type":  "chem",
+                      "diff":  false,
+                      "note":  "拆裝過程清潔油漬與墊片接觸面使用（通用化學耗材，無對應爆炸圖）。"
+                  },
+                  {
+                      "pos":  "09",
+                      "partNo":  "9817665180",
+                      "name":  "螺絲—曲軸皮帶盤（M14X150-70）",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "diagramCode":  "P24E_005A01B",
+                      "diagramPos":  "07",
+                      "note":  "全系共用，一次性鎖緊螺絲，建議更換新品。"
+                  },
+                  {
+                      "pos":  "10",
+                      "partNo":  "9814450680",
+                      "name":  "汽缸蓋膨脹塞",
+                      "qty":  2,
+                      "type":  "std",
+                      "diff":  false,
+                      "diagramCode":  "P24E_002A03B",
+                      "diagramPos":  "14",
+                      "note":  "全系 Service Box 現行料號相同，單車 2 個。"
+                  },
+                  {
+                      "pos":  "11",
+                      "partNo":  "9810177780",
+                      "name":  "六角螺絲（附彈性墊片）",
+                      "qty":  6,
+                      "type":  "std",
+                      "diff":  false,
+                      "diagramCode":  "P24E_005A01B",
+                      "diagramPos":  "70",
+                      "note":  "曲軸皮帶盤周邊固定用附彈性墊片六角頭螺栓（單車 6 支，全系共用標準件）。"
+                  }
+              ]
+}

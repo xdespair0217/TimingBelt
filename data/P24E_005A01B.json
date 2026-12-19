@@ -1,0 +1,28 @@
+{
+  "docCode": "P24E_005A01B",
+  "serviceBoxRef": "P24E 0 05A01B",
+  "title": "曲軸",
+  "vehicle": "PEUGEOT 2008 (P24E)",
+  "engine": "EB2ADTX",
+  "imageFile": "images/P24E_005A01B.png",
+  "sourcePdf": "raw_pdfs/2008 (P24E) - P24E 0 05A01B - 曲軸.pdf",
+  "parts": [
+    { "pos": "01", "partNo": "1632597380", "name": "引擎曲軸", "qty": 1, "type": "std", "diff": false, "note": "全系 RP 現行料號共用。" },
+    { "pos": "02", "partNo": "1611187480", "name": "缸體油封座", "qty": 1, "type": "std", "diff": false, "note": "全系共用。" },
+    { "pos": "03", "partNo": "9844959680", "altPartNo": "9813969180", "name": "曲軸皮帶輪輪轂", "qty": 1, "type": "std", "diff": false, "note": "原件 9813969180，RP 現行料號 9844959680。" },
+    { "pos": "04", "partNo": "9835304280", "name": "曲軸油封（直徑 75X61.4 EP8）", "qty": 1, "type": "std", "diff": false, "note": "全系完全共用，拆裝曲軸皮帶盤時建議更換。" },
+    { "pos": "05", "partNo": "9674159480", "name": "螺絲（HR EMB M6X100 L14）", "qty": 8, "type": "std", "diff": false, "note": "全系共用，單車 8 支。" },
+    { "pos": "06", "partNo": "1623179280", "name": "曲軸皮帶輪組件", "qty": 1, "type": "std", "diff": false, "note": "全系共用。" },
+    { "pos": "07", "partNo": "9817665180", "name": "曲軸皮帶輪螺栓（M14X150-70）", "qty": 1, "type": "std", "diff": false, "note": "全系完全共用，一次性鎖緊螺絲，建議更換新品。" },
+    { "pos": "09", "partNo": "053733", "name": "(MUL) 銷子（直徑 8X15）", "qty": 1, "type": "std", "diff": false, "note": "全系共用。" },
+    { "pos": "10", "partNo": "9815382880", "name": "起動齒圈支撐法蘭盤（8速自排）", "qty": 1, "type": "std", "diff": false, "note": "8速自排專用啟動齒盤法蘭。" },
+    { "pos": "12", "partNo": "203708", "name": "引擎飛輪螺栓（9X125-20）", "qty": 6, "type": "std", "diff": false, "note": "全系共用，單車 6 支。" },
+    { "pos": "13", "partNo": "9688606380", "name": "點火偵測靶齒", "qty": 1, "type": "std", "diff": false, "note": "全系共用。" },
+    { "pos": "14", "partNo": "9820932180", "name": "滑動半軸瓦（FXX - 黑色）", "qty": 2, "type": "std", "diff": false, "note": "全系共用。" },
+    { "pos": "15", "partNo": "9818264380", "name": "滑動半軸瓦（SUP 2/3 CN 1,795）", "qty": 2, "type": "std", "diff": false, "note": "全系共用。" },
+    { "pos": "16", "partNo": "9851243480", "name": "滑動半軸瓦（依級距選配：1.786 / 1.794 / 1.802 / 1.810）", "qty": 1, "type": "diff", "diff": true, "note": "【差異說明/需核對實車】依級距選配 RP 料號：9851243480、9851243580、9851243680、9851243280。" },
+    { "pos": "17", "partNo": "9810589680", "altPartNo": "9855992580", "name": "曲軸止推片", "qty": 2, "type": "std", "diff": false, "note": "RP 替代料號 9855992580。" },
+    { "pos": "70", "partNo": "9810177780", "name": "附彈性墊片六角頭螺栓", "qty": 6, "type": "std", "diff": false, "note": "曲軸皮帶盤周邊固定用六角螺絲，單車 6 支（全系共用標準件）。" },
+    { "pos": "72", "partNo": "696851", "name": "(MUL) 銷子（E8 L12）", "qty": 2, "type": "std", "diff": false, "note": "全系共用，單車 2 個。" }
+  ]
+}

@@ -1,293 +1,3128 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>空間網格行事曆 (午夜潛艇)</title>
-    <style>
-        :root {
-            --bg-base: #0b0d11;        /* 極致深黑底色 */
-            --panel-bg: #12151c;       /* 潛艇內部艙體灰 */
-            --border-color: #1e2330;   /* 微弱的結構線條 */
-            --text-main: #67748f;      /* 壓低的儀表板灰字 */
-            --text-bright: #93b1e6;    /* 冰藍色突出文字 */
-            --accent-color: #171c26;   /* 暗流結構色 */
-            --highlight: #3d71cc;      /* 深海聲納藍 */
-            --weekend-bg: #0e1116;     /* 周末加深 */
-            --io-color: #5275a1;       /* 沉穩藍灰色備份 */
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEUGEOT / CITROËN 1.2 專屬正時皮帶導覽圖</title>
+  <style>
+    :root {
+      --bg-main: #0b0f14;
+      --bg-panel: #11161d;
+      --bg-card: #161d26;
+      --border: #253040;
+      --border-amber: #b8731e;
+      --text-main: #eef2f6;
+      --text-muted: #93a1b2;
+      --accent-amber: #f59e0b;
+      --accent-green: #10b981;
+      --accent-blue: #38bdf8;
+      --accent-red: #ef4444;
+      --tag-diff-bg: rgba(245, 158, 11, 0.16);
+      --tag-std-bg: rgba(16, 185, 129, 0.14);
+      --tag-chem-bg: rgba(56, 189, 248, 0.14);
+      --row-hover: rgba(245, 158, 11, 0.08);
+      --row-active: rgba(245, 158, 11, 0.16);
+    }
 
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            font-family: "PingFang TC", "Microsoft JhengHei", -apple-system, sans-serif;
-            background-color: var(--bg-base);
-            color: var(--text-main);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-        }
+    body {
+      font-family: "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-        .calendar-wrapper {
-            width: 100%;
-            max-width: 1200px;
-            background: var(--panel-bg);
-            border-radius: 8px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
-            padding: 25px;
-        }
+    /* 頂部控制列 */
+    header {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-        .calendar-control-panel {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-        .nav-group, .io-group {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
+    .brand-badge {
+      background: var(--accent-amber);
+      color: #0b0f14;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
 
-        .calendar-control-panel h2 {
-            margin: 0;
-            font-size: 1.6rem;
-            color: var(--text-bright);
-            font-weight: 400;
-            letter-spacing: 1.5px;
-        }
+    .brand-title h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
 
-        .action-trigger {
-            background: var(--accent-color);
-            border: 1px solid var(--border-color);
-            color: var(--text-bright);
-            padding: 8px 18px;
-            cursor: pointer;
-            border-radius: 4px;
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
-        }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
 
-        .action-trigger:hover {
-            background: var(--highlight);
-            border-color: var(--highlight);
-            color: #0b0d11;
-        }
+    .vin-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
 
-        .io-trigger {
-            background: transparent;
-            border: 1px solid var(--io-color);
-            color: var(--io-color);
-            padding: 8px 14px;
-            cursor: pointer;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            transition: all 0.2s ease;
-        }
+    .vin-box span {
+      font-size: 12px;
+      color: var(--accent-amber);
+      padding: 0 8px;
+      font-weight: 700;
+      border-right: 1px solid var(--border);
+    }
 
-        .io-trigger:hover {
-            background: var(--io-color);
-            color: #0b0d11;
-        }
+    .vin-box input {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      padding: 7px 10px;
+      font-size: 13px;
+      width: 185px;
+      font-family: Consolas, monospace;
+      outline: none;
+    }
 
-        #import-file-input {
-            display: none;
-        }
+    select, button.btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 7px 11px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
 
-        .matrix-grid {
-            display: grid;
-            grid-template-columns: repeat(7, minmax(0, 1fr));
-            gap: 1px;
-            background-color: var(--border-color);
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            overflow: hidden;
-            width: 100%;
-        }
+    select.module-select {
+      border-color: var(--border-amber);
+      color: #fde68a;
+      font-weight: 600;
+      max-width: 340px;
+    }
 
-        .grid-header-cell {
-            background-color: var(--accent-color);
-            color: var(--text-bright);
-            text-align: center;
-            padding: 12px 0;
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 1px;
-        }
+    button.btn-primary {
+      background: var(--accent-amber);
+      color: #0b0f14;
+      border-color: var(--accent-amber);
+      font-weight: 700;
+    }
 
-        .matrix-day-node {
-            background: var(--panel-bg);
-            min-height: 140px;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-        }
+    /* 車型資訊摘要條 */
+    .vehicle-banner {
+      background: #131a23;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
 
-        .matrix-day-node.weekend {
-            background-color: var(--weekend-bg);
-        }
+    .vehicle-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
 
-        .matrix-day-node.inactive-zone {
-            opacity: 0.2;
-        }
+    .meta-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 4px;
+      color: var(--text-main);
+    }
 
-        .node-index {
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: var(--text-bright);
-            margin-bottom: 8px;
-        }
+    .meta-chip strong {
+      color: var(--accent-amber);
+      font-family: Consolas, monospace;
+    }
 
-        .node-content-flow {
-            width: 100%;
-            flex-grow: 1;
-            border: none;
-            resize: none;
-            background: transparent;
-            font-family: inherit;
-            font-size: 0.85rem;
-            color: #8da1c4;
-            line-height: 1.5;
-            outline: none;
-            padding: 5px;
-            border-radius: 4px;
-            transition: background 0.2s ease;
-        }
+    .dam-warning {
+      font-size: 12px;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
 
-        .node-content-flow:focus {
-            background: rgba(147, 177, 230, 0.04);
-            color: #b0c9f7;
-        }
+    /* 主雙欄版面 */
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+      padding: 14px 18px;
+      min-height: 0;
+    }
 
-        .system-observer-bar {
-            margin-top: 20px;
-            font-size: 0.8rem;
-            color: #343d4f;
-            text-align: right;
-            letter-spacing: 0.5px;
-        }
-    </style>
+    @media (max-width: 1100px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #141b24;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title::before {
+      content: "";
+      width: 4px;
+      height: 15px;
+      background: var(--accent-amber);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .filter-pills, .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .pill.active {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.12);
+      font-weight: 700;
+    }
+
+    /* 左側表格 */
+    .table-wrap {
+      overflow: auto;
+      flex: 1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 10px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: #10151c;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #1d2530;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    tbody tr:hover {
+      background: var(--row-hover);
+    }
+
+    tbody tr.active {
+      background: var(--row-active);
+      outline: 1px solid var(--accent-amber);
+      outline-offset: -1px;
+    }
+
+    td {
+      padding: 9px 10px;
+      vertical-align: middle;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .tag-diff {
+      color: #fbbf24;
+      background: var(--tag-diff-bg);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+    }
+
+    .tag-std {
+      color: #34d399;
+      background: var(--tag-std-bg);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .tag-chem {
+      color: #38bdf8;
+      background: var(--tag-chem-bg);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .part-no {
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 0.3px;
+    }
+
+    .alt-part {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: Consolas, monospace;
+      margin-top: 2px;
+    }
+
+    .diagram-ref-badge {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-family: Consolas, monospace;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .inline-tip-badge {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .copy-btn {
+      margin-left: 6px;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .rack-cell {
+      color: var(--accent-amber);
+      font-family: Consolas, monospace;
+      font-weight: 700;
+    }
+
+    .muted-dash {
+      color: #4b5563;
+      font-family: Consolas, monospace;
+    }
+
+    .stock-badge {
+      display: inline-block;
+      min-width: 28px;
+      text-align: center;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .stock-low {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    /* 右側圖解與爆炸圖區（固定式，無燈箱彈窗） */
+    .visual-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .diagram-locator {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #141c26;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+    }
+
+    .locator-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pos-pill {
+      background: var(--accent-amber);
+      color: #0b0f14;
+      font-weight: 800;
+      font-family: Consolas, monospace;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .jump-btn {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .jump-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .diagram-stage {
+      position: relative;
+      background: #0d1218;
+      border: 1px solid var(--border-amber);
+      border-radius: 6px;
+      min-height: 340px;
+      max-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+    }
+
+    .diagram-stage.has-image {
+      background: #f8fafc;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .diagram-canvas {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      line-height: 0;
+    }
+
+    .diagram-canvas.zoomed {
+      max-width: none;
+      width: 170%;
+    }
+
+    .diagram-canvas.calibrating {
+      cursor: crosshair;
+      outline: 2px dashed #ef4444;
+    }
+
+    .diagram-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .pos-marker {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3px solid #ef4444;
+      background: rgba(245, 158, 11, 0.24);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 6;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25), 0 0 14px rgba(245, 158, 11, 0.9);
+      animation: posPulse 1.5s infinite ease-in-out;
+    }
+
+    .pos-marker-tag {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 6px);
+      transform: translateX(-50%);
+      background: #ef4444;
+      color: #ffffff;
+      font-family: Consolas, "Microsoft JhengHei", sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      line-height: 1.2;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    @keyframes posPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.16); }
+    }
+
+    .diagram-placeholder {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 22px;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .diagram-placeholder code {
+      color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+    }
+
+    .detail-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-green);
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .detail-card.is-diff {
+      border-color: rgba(245, 158, 11, 0.45);
+      border-left: 4px solid var(--accent-amber);
+      background: rgba(245, 158, 11, 0.06);
+    }
+
+    .detail-card h3 {
+      font-size: 15px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-partno {
+      font-family: Consolas, monospace;
+      color: var(--accent-amber);
+      font-size: 14px;
+    }
+
+    .detail-note {
+      font-size: 13px;
+      color: #d1d5db;
+      line-height: 1.55;
+    }
+
+    .detail-diff-alert {
+      font-size: 12.5px;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .photo-slot {
+      border: 1px dashed var(--border);
+      background: #0f141b;
+      border-radius: 6px;
+      padding: 9px 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .photo-slot code {
+      color: var(--accent-blue);
+      font-family: Consolas, monospace;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent-amber);
+      color: #0b0f14;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* 頂部主分頁切換列 */
+    .main-tabs {
+      background: #0e131a;
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .main-tabs-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inv-sync-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+
+    .inv-status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6b7280;
+    }
+
+    .inv-status-dot.ok { background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.7); }
+    .inv-status-dot.loading { background: #f59e0b; }
+    .inv-status-dot.err { background: #ef4444; }
+
+    .main-tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--text-muted);
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .main-tab-btn:hover {
+      color: var(--text-main);
+    }
+
+    .main-tab-btn.active {
+      color: var(--accent-amber);
+      border-bottom-color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.06);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 分頁 2：跨車型對比與估價 */
+    .compare-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 18px;
+      min-height: 0;
+    }
+
+    .compare-toolbar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .compare-pickers {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .vs-badge {
+      background: var(--accent-amber);
+      color: #0b0f14;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .compare-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .compare-table-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .compare-cell-part {
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .compare-cell-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .row-diff-bg {
+      background: rgba(245, 158, 11, 0.05);
+    }
+
+    .row-unchecked {
+      opacity: 0.45;
+    }
+
+    .part-picker-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .part-select {
+      width: 100%;
+      min-width: 195px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      font-family: Consolas, "Microsoft JhengHei", monospace;
+      background: #0d1218;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 5px;
+    }
+
+    .part-select.needs-check {
+      border-color: var(--accent-amber);
+      color: #fde68a;
+    }
+
+    .custom-part-input {
+      width: 100%;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      font-family: Consolas, monospace;
+      background: #0b0f14;
+      border: 1px solid var(--accent-blue);
+      color: #7dd3fc;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .num-input {
+      width: 78px;
+      padding: 5px 7px;
+      font-size: 13px;
+      font-family: Consolas, monospace;
+      text-align: right;
+      background: #0d1218;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .num-input.qty-input {
+      width: 54px;
+      text-align: center;
+    }
+
+    .num-input:focus {
+      border-color: var(--accent-amber);
+    }
+
+    .subtotal-cell {
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      color: #34d399;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .quote-summary-bar {
+      background: #141c26;
+      border: 1px solid var(--border-amber);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .quote-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    .quote-inputs label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .quote-totals {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .total-block {
+      text-align: right;
+    }
+
+    .total-block .lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .total-block .val {
+      font-family: Consolas, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .total-block.grand .val {
+      font-size: 21px;
+      color: var(--accent-amber);
+    }
+
+    /* 分頁 3：套餐估價與報價單 */
+    .quote-meta-input {
+      background: #0d1218;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 9px;
+      border-radius: 5px;
+      font-size: 13px;
+      width: 145px;
+      outline: none;
+    }
+
+    .quote-meta-input:focus {
+      border-color: var(--accent-amber);
+    }
+
+    .static-part-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-edit-btn {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .mini-edit-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    /* 一鍵生成的正式報價單（固定內嵌，無彈窗） */
+    .quote-sheet-card {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 8px;
+      border: 2px solid var(--accent-amber);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quote-sheet-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 12px;
+    }
+
+    .quote-sheet-header h2 {
+      font-size: 19px;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .quote-sheet-meta {
+      font-size: 12.5px;
+      color: #374151;
+      line-height: 1.65;
+    }
+
+    .quote-sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .quote-sheet-table th {
+      background: #f3f4f6;
+      color: #111827;
+      border: 1px solid #d1d5db;
+      padding: 7px 9px;
+      position: static;
+    }
+
+    .quote-sheet-table td {
+      border: 1px solid #d1d5db;
+      padding: 7px 9px;
+      color: #111827;
+    }
+
+    .quote-sheet-table tbody tr:hover {
+      background: transparent;
+      cursor: default;
+    }
+
+    .quote-sheet-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .quote-sheet-totals {
+      text-align: right;
+      font-size: 13.5px;
+      line-height: 1.75;
+      font-family: Consolas, "Microsoft JhengHei", monospace;
+    }
+
+    .quote-sheet-totals .grand-line {
+      font-size: 18px;
+      font-weight: 800;
+      color: #b45309;
+      border-top: 1px solid #9ca3af;
+      margin-top: 4px;
+      padding-top: 4px;
+    }
+
+    .quote-sheet-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* 分頁 4：說明書與重要備忘錄 */
+    .memo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .memo-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .memo-card.highlight {
+      border-color: var(--border-amber);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), var(--bg-panel));
+    }
+
+    .memo-card h3 {
+      font-size: 15px;
+      color: var(--accent-amber);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .memo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: #d1d5db;
+      line-height: 1.65;
+    }
+
+    .memo-list li strong {
+      color: #f8fafc;
+    }
+
+    .memo-list code {
+      font-family: Consolas, monospace;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .custom-memo-area {
+      width: 100%;
+      min-height: 240px;
+      background: #0d1218;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-main);
+      padding: 12px 14px;
+      font-family: "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      resize: vertical;
+      outline: none;
+    }
+
+    .custom-memo-area:focus {
+      border-color: var(--accent-amber);
+    }
+
+    /* 首頁總覽（左側正時皮帶主圖＋右側快速進車） */
+    .home-view {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      padding: 16px 18px;
+      min-height: 0;
+    }
+
+    @media (max-width: 1050px) {
+      .home-view {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .hero-img-card {
+      position: relative;
+      background: #0d1218;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .hero-img-card:hover {
+      border-color: var(--accent-amber);
+    }
+
+    .hero-img-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      max-height: 360px;
+      background: #0b0f14;
+    }
+
+    .hero-img-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: #141b24;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    .hero-zoom-hint {
+      font-size: 11.5px;
+      color: var(--accent-amber);
+      font-weight: 700;
+    }
+
+    .home-right-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .home-vin-bar {
+      display: flex;
+      gap: 8px;
+    }
+
+    .home-vin-bar input {
+      flex: 1;
+      background: #0d1218;
+      border: 1px solid var(--border-amber);
+      border-radius: 6px;
+      color: var(--text-main);
+      padding: 9px 12px;
+      font-size: 14px;
+      font-family: Consolas, monospace;
+      outline: none;
+    }
+
+    .vehicle-card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .vehicle-entry-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-amber);
+      border-radius: 6px;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
+    }
+
+    .vehicle-entry-card:hover {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: var(--accent-amber);
+      transform: translateX(2px);
+    }
+
+    .vehicle-entry-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .vehicle-entry-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      font-family: Consolas, "Microsoft JhengHei", monospace;
+    }
+
+    .vehicle-entry-arrow {
+      color: var(--accent-amber);
+      font-weight: 800;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    /* 圖片燈箱放大效果（首頁主圖專用） */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 12, 0.9);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 12px;
+    }
+
+    .lightbox-img-wrap {
+      position: relative;
+      max-width: 92vw;
+      max-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img-wrap img {
+      max-width: 92vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 2px solid var(--border-amber);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.75);
+      background: #0b0f14;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #141c26;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    @media print {
+      body { background: #fff !important; }
+      header, .main-tabs, .vehicle-banner, #homeView, #guideView, #compareView, #memoView, #heroLightbox,
+      #quoteView .compare-toolbar, #quoteView .compare-table-panel,
+      #quoteView .quote-summary-bar, .quote-sheet-actions, .toast {
+        display: none !important;
+      }
+      #quoteView {
+        display: block !important;
+        padding: 0 !important;
+      }
+      .quote-sheet-card {
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<div class="calendar-wrapper">
-    <div class="calendar-control-panel">
-        <div class="nav-group">
-            <button class="action-trigger" onclick="stepMonth(-1)">◀ 溯往</button>
-            <h2 id="timeline-indicator">2026 年 06 月</h2>
-            <button class="action-trigger" onclick="stepMonth(1)">趨前 ▶</button>
-        </div>
-        
-        <div class="io-group">
-            <button class="io-trigger" onclick="exportDataData流()">↓ 備份導出</button>
-            <button class="io-trigger" onclick="document.getElementById('import-file-input').click()">↑ 載入匯入</button>
-            <input type="file" id="import-file-input" accept=".json" onchange="importData流(event)">
-        </div>
+  <header>
+    <div class="brand-title">
+      <span class="brand-badge">1.2L EB2</span>
+      <h1>PEUGEOT / CITROËN 1.2 專屬正時皮帶導覽圖</h1>
     </div>
 
-    <div class="matrix-grid" id="matrix-grid"></div>
-    <div class="system-observer-bar" id="observer-log">系統狀態：數據鏈路已就緒</div>
-</div>
+    <div class="controls">
+      <div class="vin-box">
+        <span>VIN 快篩</span>
+        <input id="vinInput" type="text" placeholder="輸入前8碼如 VF3CUHNV / VR3FPHNS / VF3LRHNY / VR3USHNN" value="VF3CUHNVTHY002339" />
+      </div>
+      <button class="btn btn-primary" onclick="lookupVIN()">辨識</button>
+      <select id="vehicleSelect" onchange="onVehicleChange()"></select>
+      <select id="moduleSelect" class="module-select" onchange="onModuleChange()"></select>
+    </div>
+  </header>
 
-<script>
-    let anchorTimeline = new Date();
-    executeMatrixRender(anchorTimeline);
+  <nav class="main-tabs">
+    <div class="main-tabs-left">
+      <button class="main-tab-btn active" id="mainTabHome" onclick="switchMainTab('home')">🏠 首頁總覽</button>
+      <button class="main-tab-btn" id="mainTabGuide" onclick="switchMainTab('guide')">📋 單車物料導覽與爆炸圖</button>
+      <button class="main-tab-btn" id="mainTabCompare" onclick="switchMainTab('compare')">⚖️ 跨車型對比</button>
+      <button class="main-tab-btn" id="mainTabQuote" onclick="switchMainTab('quote')">💰 套餐估價與報價單</button>
+      <button class="main-tab-btn" id="mainTabMemo" onclick="switchMainTab('memo')">📖 說明書與備忘錄</button>
+    </div>
+    <div class="inv-sync-box">
+      <span class="inv-status-dot loading" id="invStatusDot"></span>
+      <span id="invStatusText">正在同步公司雲端庫存...</span>
+      <button class="pill" onclick="syncGoogleSheetInventory(true)" title="從 Google 試算表重新抓取最新庫存、儲位與訂價">🔄 同步庫存</button>
+    </div>
+  </nav>
 
-    function executeMatrixRender(targetDate) {
-        const targetYear = targetDate.getFullYear();
-        const targetMonth = targetDate.getMonth(); 
-        document.getElementById('timeline-indicator').textContent = `${targetYear} 年 ${String(targetMonth + 1).padStart(2, '0')} 月`;
-        const gridContainer = document.getElementById('matrix-grid');
-        gridContainer.innerHTML = ''; 
+  <!-- 分頁 0：首頁總覽（一進去預設顯示：左側正時皮帶主圖＋右側選車入口） -->
+  <section id="homeView" class="home-view">
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">1.2L 濕式正時皮帶剖面與構造總覽（點擊圖片可放大）</div>
+        <span style="font-size:12px; color:var(--accent-amber); font-weight:700;">🔍 支援燈箱放大檢視</span>
+      </div>
+      <div class="hero-gallery">
+        <div class="hero-img-card" onclick="openHeroLightbox(0)">
+          <img src="images/hero_timing_cutaway.jpeg" alt="1.2L 濕式正時皮帶寫實側面剖面圖" />
+          <div class="hero-img-caption">
+            <span><strong>圖一：1.2L (EB2) 濕式正時皮帶側面剖面總覽</strong></span>
+            <span class="hero-zoom-hint">🔍 點擊放大</span>
+          </div>
+        </div>
+        <div class="hero-img-card" onclick="openHeroLightbox(1)">
+          <img src="images/hero_timing_diagram.png" alt="1.2L 正時皮帶對照圖" />
+          <div class="hero-img-caption">
+            <span><strong>圖二：1.2L 正時皮帶零件對照示意圖</strong></span>
+            <span class="hero-zoom-hint">🔍 點擊放大</span>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        const sequenceLabels = ['日', '一', '二', '三', '四', '五', '六'];
-        sequenceLabels.forEach(label => {
-            const headerNode = document.createElement('div');
-            headerNode.className = 'grid-header-cell';
-            headerNode.textContent = label;
-            gridContainer.appendChild(headerNode);
-        });
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">快速進入車型導覽</div>
+        <span style="font-size:12px; color:var(--text-muted);" id="homeVehicleCount">已收錄車型</span>
+      </div>
+      <div class="home-right-body">
+        <div>
+          <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:6px;">方式一：輸入 VIN 車身碼前 8 碼直接鎖定車型</div>
+          <div class="home-vin-bar">
+            <input type="text" id="homeVinInput" placeholder="輸入 VIN 如 VR3USHNN / VF3CUHNV / VF3LRHNY" onkeydown="if(event.key==='Enter') lookupHomeVIN()" />
+            <button class="btn btn-primary" onclick="lookupHomeVIN()">辨識進入</button>
+          </div>
+        </div>
 
-        const initialPivot = new Date(targetYear, targetMonth, 1);
-        const terminalPivot = new Date(targetYear, targetMonth + 1, 0);
-        const leadingVacantCount = initialPivot.getDay(); 
-        const maxDaysInMonth = terminalPivot.getDate();    
-        const previousMonthTerminalDay = new Date(targetYear, targetMonth, 0).getDate();
+        <div>
+          <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:8px;">方式二：直接點選車型進入專屬料號與爆炸圖</div>
+          <div class="vehicle-card-grid" id="homeVehicleCards"></div>
+        </div>
 
-        for (let i = leadingVacantCount - 1; i >= 0; i--) { generateDayNode(targetYear, targetMonth - 1, previousMonthTerminalDay - i, true); }
-        for (let currentDay = 1; currentDay <= maxDaysInMonth; currentDay++) { generateDayNode(targetYear, targetMonth, currentDay, false); }
-        const currentTotalOccupied = leadingVacantCount + maxDaysInMonth;
-        const trailingVacantCount = (7 - (currentTotalOccupied % 7)) % 7;
-        for (let currentDay = 1; currentDay <= trailingVacantCount; currentDay++) { generateDayNode(targetYear, targetMonth + 1, currentDay, true); }
-    }
+        <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:4px; border-top:1px solid var(--border);">
+          <button class="btn" style="flex:1;" onclick="switchMainTab('compare')">⚖️ 跨車型差異對比</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="switchMainTab('quote')">💰 套餐估價與報價單</button>
+          <button class="btn" onclick="switchMainTab('memo')">📖 備忘錄</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    function generateDayNode(year, month, day, isExternalZone) {
-        const gridContainer = document.getElementById('matrix-grid');
-        const nodeDate = new Date(year, month, day);
-        const storageIdentityKey = `${nodeDate.getFullYear()}-${String(nodeDate.getMonth() + 1).padStart(2, '0')}-${String(nodeDate.getDate()).padStart(2, '0')}`;
-        const cellNode = document.createElement('div');
-        cellNode.className = 'matrix-day-node';
-        if (isExternalZone) cellNode.classList.add('inactive-zone');
-        if (nodeDate.getDay() === 0 || nodeDate.getDay() === 6) cellNode.classList.add('weekend');
+  <!-- 燈箱放大視窗（點擊首頁主圖開啟，點背景或按 ESC 關閉） -->
+  <div id="heroLightbox" class="lightbox-overlay hidden" onclick="closeHeroLightbox(event)">
+    <div class="lightbox-img-wrap" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="放大預覽" />
+    </div>
+    <div class="lightbox-bar" onclick="event.stopPropagation()">
+      <button class="pill" onclick="stepHeroLightbox(-1)">◀ 上一張</button>
+      <span id="lightboxCaption" style="font-weight:700; padding:0 6px;"></span>
+      <button class="pill" onclick="stepHeroLightbox(1)">下一張 ▶</button>
+      <button class="pill" style="border-color:#ef4444; color:#fca5a5;" onclick="closeHeroLightbox()">✕ 關閉 (ESC)</button>
+    </div>
+  </div>
 
-        const indexLabel = document.createElement('div');
-        indexLabel.className = 'node-index';
-        indexLabel.textContent = day;
-        cellNode.appendChild(indexLabel);
+  <div class="vehicle-banner hidden" id="vehicleBanner">
+    <div class="vehicle-meta" id="vehicleMeta"></div>
+    <div class="dam-warning" id="damWarning"></div>
+  </div>
 
-        const textFlowArea = document.createElement('textarea');
-        textFlowArea.className = 'node-content-flow';
-        textFlowArea.placeholder = '...';
-        const cachedPayload = localStorage.getItem(storageIdentityKey);
-        if (cachedPayload) textFlowArea.value = cachedPayload;
+  <main id="guideView" class="hidden">
+    <!-- 左側：料號清單 -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title" id="leftPanelTitle">料號清單</div>
+        <div class="filter-pills" id="filterPills"></div>
+      </div>
 
-        textFlowArea.addEventListener('input', () => { localStorage.setItem(storageIdentityKey, textFlowArea.value); updateLogSystem('變更寫入中...'); });
-        textFlowArea.addEventListener('blur', () => { updateLogSystem('所有本機資料已同步'); });
-        cellNode.appendChild(textFlowArea);
-        gridContainer.appendChild(cellNode);
-    }
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 52px; text-align:center;">POS</th>
+              <th style="width: 84px;">屬性</th>
+              <th style="width: 172px;">料號</th>
+              <th>項目名稱</th>
+              <th style="width: 48px;">數量</th>
+              <th style="width: 74px;">層架</th>
+              <th style="width: 82px;">庫存</th>
+            </tr>
+          </thead>
+          <tbody id="partsTbody"></tbody>
+        </table>
+      </div>
+    </section>
 
-    function stepMonth(vector) { anchorTimeline.setMonth(anchorTimeline.getMonth() + vector); executeMatrixRender(anchorTimeline); }
-    function exportDataData流() {
-        const dataSnapshot = {};
-        for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
-            if (/^\d{4}-\d{2}-\d{2}$/.test(key)) dataSnapshot[key] = localStorage.getItem(key);
+    <!-- 右側：固定式爆炸圖與實拍對照（不含燈箱彈窗） -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title" id="rightPanelTitle">爆炸圖定位與零件核對</div>
+        <div class="view-tabs">
+          <button class="pill active" id="tabExploded" onclick="switchView('exploded')">對應爆炸圖</button>
+          <button class="pill" id="tabPhoto" onclick="switchView('photo')">單件實拍對比</button>
+          <button class="pill" id="btnZoom" onclick="toggleZoom()">原圖縮放：100%</button>
+          <button class="pill" id="btnCalibrate" onclick="toggleCalibrate()" title="開啟後直接點圖面即可移動紅圈並自動存檔">🎯 校正定位點</button>
+          <button class="pill hidden" id="btnCopyCoords" onclick="copyCalibratedCoords()" style="border-color:#38bdf8; color:#7dd3fc;">📋 複製校正座標</button>
+        </div>
+      </div>
+
+      <div class="visual-body">
+        <div class="diagram-locator" id="diagramLocator"></div>
+        <div class="diagram-stage" id="diagramStage"></div>
+        <div class="detail-card" id="detailCard"></div>
+        <div class="photo-slot" id="photoSlot"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 分頁 2：純粹乾淨的跨車型對比 -->
+  <section id="compareView" class="compare-view hidden">
+    <div class="compare-toolbar">
+      <div class="compare-pickers">
+        <span style="color:var(--text-muted); font-weight:700;">車型 A</span>
+        <select id="cmpVehicleA" onchange="onCompareVehicleChange()"></select>
+        <span class="vs-badge">VS</span>
+        <span style="color:var(--text-muted); font-weight:700;">車型 B</span>
+        <select id="cmpVehicleB" onchange="onCompareVehicleChange()"></select>
+      </div>
+
+      <div class="compare-actions">
+        <button class="pill active" id="cmpFilterAll" onclick="setCompareFilter('all')">全部項目</button>
+        <button class="pill" id="cmpFilterDiff" onclick="setCompareFilter('diff')">僅看差異件</button>
+        <button class="pill" id="cmpFilterSame" onclick="setCompareFilter('same')">僅看共用件</button>
+        <button class="btn" onclick="openInQuoteTab('A')">去估價（車型 A）→</button>
+        <button class="btn btn-primary" onclick="openInQuoteTab('B')">去估價（車型 B）→</button>
+      </div>
+    </div>
+
+    <div class="compare-table-panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:48px; text-align:center;">項</th>
+              <th style="min-width:170px;">項目名稱</th>
+              <th id="cmpThA" style="min-width:165px;">車型 A</th>
+              <th id="cmpThB" style="min-width:165px;">車型 B</th>
+              <th style="width:115px;">比對狀態</th>
+              <th>差異與核對備註</th>
+            </tr>
+          </thead>
+          <tbody id="compareTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分頁 3：套餐估價與一鍵報價單 -->
+  <section id="quoteView" class="compare-view hidden">
+    <div class="compare-toolbar">
+      <div class="compare-pickers">
+        <span style="color:var(--accent-amber); font-weight:700;">估價車型</span>
+        <select id="quoteVehicleSelect" onchange="onQuoteVehicleChange()"></select>
+        <input type="text" id="quotePlateInput" class="quote-meta-input" placeholder="車牌號碼（選填）" />
+        <input type="text" id="quoteCustomerInput" class="quote-meta-input" placeholder="客戶名稱（選填）" />
+        <input type="text" id="quoteVinInput" class="quote-meta-input" style="width:180px; font-family:Consolas,monospace;" placeholder="VIN 車身碼（選填）" />
+      </div>
+
+      <div class="compare-actions">
+        <button class="btn" onclick="resetPricesFromCloud()" title="將所有項目單價重設為 Google 試算表最新訂價">🔄 套用雲端訂價</button>
+        <button class="btn" onclick="toggleAllQuoteItems(true)">全選</button>
+        <button class="btn" onclick="toggleAllQuoteItems(false)">全取消</button>
+        <button class="btn btn-primary" onclick="generateQuoteSheet()">📄 一鍵生成報價單</button>
+      </div>
+    </div>
+
+    <div class="compare-table-panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:42px; text-align:center;">計價</th>
+              <th style="width:46px; text-align:center;">項</th>
+              <th style="min-width:175px;">套餐項目名稱</th>
+              <th style="min-width:250px;">料號（僅差異/雙規格項顯示選單）</th>
+              <th style="width:70px; text-align:center;">數量</th>
+              <th style="width:100px; text-align:right;">單價 (NT$)</th>
+              <th style="width:105px; text-align:right;">小計</th>
+            </tr>
+          </thead>
+          <tbody id="quoteTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="quote-summary-bar">
+      <div class="quote-inputs">
+        <label>
+          更換正時工時
+          <input type="number" id="laborHoursInput" class="num-input qty-input" min="0" step="0.1" value="3.9" oninput="recalcQuote()" />
+        </label>
+        <label>
+          × 工時單價 (NT$)
+          <input type="number" id="laborRateInput" class="num-input" min="0" step="100" value="1500" oninput="recalcQuote()" />
+        </label>
+        <span style="font-size:13px; color:var(--accent-amber); font-weight:700; font-family:Consolas,monospace;" id="laborComputedDisplay">
+          = NT$ 5,850
+        </span>
+        <span style="font-size:12px; color:var(--text-muted);">
+          ※ 本表所有報價金額皆為含稅價
+        </span>
+      </div>
+
+      <div class="quote-totals">
+        <div class="total-block">
+          <div class="lbl">已選料項 / 零件小計</div>
+          <div class="val" id="quotePartsSubtotal">0 項 ｜ NT$ 0</div>
+        </div>
+        <div class="total-block">
+          <div class="lbl">正時工資 (3.9H)</div>
+          <div class="val" id="quoteLaborTotal">NT$ 5,850</div>
+        </div>
+        <div class="total-block grand">
+          <div class="lbl">預估總金額（含稅）</div>
+          <div class="val" id="quoteGrandTotal">NT$ 5,850</div>
+        </div>
+        <button class="btn btn-primary" onclick="generateQuoteSheet()">📄 一鍵生成報價單</button>
+      </div>
+    </div>
+
+    <!-- 一鍵生成的正式報價單預覽區（非彈窗） -->
+    <div id="quoteSheetContainer" class="hidden"></div>
+  </section>
+
+  <!-- 分頁 4：說明書與重要備忘錄 -->
+  <section id="memoView" class="compare-view hidden">
+    <div class="memo-grid">
+      <div class="memo-card highlight">
+        <h3>⚠ 一、1.2L (EB2) 實務最高頻 2 大差異防呆</h3>
+        <ul class="memo-list">
+          <li>
+            <strong>1. 油汽分離器密封件（有橋接 vs 無橋接）</strong>：<br>
+            • 舊世代 Euro 6（2008 一代 A94F、208 A9F、308 T9）：固定用 <strong>有橋接</strong> <code>9802595980</code>。<br>
+            • 新世代 Euro 6.3（<strong>2008 二代 P24E</strong>、<strong>408 P54</strong>）：預設為 <strong>無橋接</strong> <code>9817643380</code>，實務上偶有差異，領料前請核對實車。
+          </li>
+          <li>
+            <strong>2. 真空泵墊片（BOSCH vs 非 BOSCH）</strong>：<br>
+            • 原廠 Service Box（特別是 P24E / P54）明載多供應商幾何差異：<br>
+            • <strong>BOSCH 真空泵</strong> → <code>9835543580</code><br>
+            • <strong>非 BOSCH 真空泵</strong> → <code>9801728380</code>
+          </li>
+        </ul>
+      </div>
+
+      <div class="memo-card">
+        <h3>📌 二、重要料號設變沿革與領料原則</h3>
+        <ul class="memo-list">
+          <li>
+            <strong>水泵皮帶設變沿革（已統一現行新料）</strong>：<br>
+            <code>9675874180</code>（2025-06-20 停售）→ <code>1692660480</code>（2026-10-19 停售）→ 現行總代理新料 <strong><code>6503318580</code></strong>（全車系共用標準件；保留歷史舊號供日後改回時查核）。
+          </li>
+          <li>
+            <strong>汽缸體蓋板（POS 09 / POS 10）</strong>：<br>
+            原則上<strong>優先建議更換整個總成（塑膠蓋板＋墊片）<code>9676231780</code></strong>；若總成沒貨時，可改單獨更換 POS 10 墊片 <code>1609587680</code>（RP 現行 <code>9814639380</code>）。
+          </li>
+          <li>
+            <strong>套餐固定共識與工資標準</strong>：<br>
+            • 正時皮帶總成統一 <code>1654516080</code>（略過黃色機油尺規格）。<br>
+            • 凸輪軸齒輪螺絲（<code>1608706680</code>）目前不列入更換套餐。<br>
+            • 曲軸六角螺絲（<code>9810177780</code>）全車系統一 <strong>6 支</strong>。<br>
+            • 更換正時皮帶全套工資固定 <strong>3.9 工時 × NT$ 1,500 ＝ NT$ 5,850</strong>。
+          </li>
+        </ul>
+      </div>
+
+      <div class="memo-card" style="grid-column: 1 / -1;">
+        <h3>📝 三、現場自訂備忘筆記（自動存檔在本機）</h3>
+        <textarea id="customMemoTextarea" class="custom-memo-area" placeholder="這裡可隨手記錄其他車型設變、特殊客戶備註、待追料件等（輸入後自動存檔在本機瀏覽器）..." oninput="saveCustomMemo(this.value)"></textarea>
+        <div style="font-size:12px; color:var(--text-muted); display:flex; justify-content:space-between; align-items:center;">
+          <span id="customMemoStatus">自動存檔已啟用</span>
+          <button class="pill" onclick="copyCustomMemo()">📋 複製筆記內容</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast">已複製料號</div>
+
+  <script src="data/bundle.js"></script>
+  <script src="data/inventory.js"></script>
+  <script>
+    /* ============================================================
+       離線降級備援資料由 data/bundle.js 自動同步載入
+       本機伺服器開啟時會即時 fetch INDEX.json 與 data/*.json；
+       雙擊 file:// 開啟被瀏覽器 CORS 阻擋時，自動無縫使用 TIMING_DB_BUNDLE。
+       ============================================================ */
+    const FALLBACK_INDEX = (window.TIMING_DB_BUNDLE && window.TIMING_DB_BUNDLE.index) || { version: "1.0", vehicles: [] };
+    const FALLBACK_DATASETS = (window.TIMING_DB_BUNDLE && window.TIMING_DB_BUNDLE.datasets) || {};
+
+    let indexData = null;
+    let currentVehicle = null;
+    let currentModule = null;
+    let currentDataset = null;
+    let vehiclePartIndex = {}; // 僅限目前車型的料號反查表：partNo -> { module, pos }
+    let currentFilter = "all";
+    let selectedPos = null;
+    let currentView = "exploded";
+    let isZoomed = false;
+
+    /* ============================================================
+       Google 試算表即時雲端庫存 / 儲位 / 訂價串接
+       ============================================================ */
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQe7p6Eh_TNUQMJjwaerFPf-V3ihBDJ2UKrzdPehSlXYi5CjQCCiWeTQ6co0QQR2pkMpPPYN7Fw9cjO/pub?gid=453721344&single=true&output=csv";
+    const INV_CACHE_KEY = "TIMING_GUIDE_LIVE_INV_V1";
+    let liveInventoryMap = {};
+    let liveInventoryMeta = { synced: false, count: 0, printDate: "" };
+
+    function parseCsvLine(line) {
+      const res = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          res.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
         }
-        const blob = new Blob([JSON.stringify(dataSnapshot, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = `calendar_backup_${new Date().toISOString().slice(0,10)}.json`;
-        document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-        updateLogSystem('備份檔案已成功導出');
+      }
+      res.push(cur.trim());
+      return res;
     }
 
-    function importData流(event) {
-        const file = event.target.files[0]; if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            try {
-                const parsedData = JSON.parse(e.target.result);
-                Object.keys(parsedData).forEach(key => { if (/^\d{4}-\d{2}-\d{2}$/.test(key)) localStorage.setItem(key, parsedData[key]); });
-                executeMatrixRender(anchorTimeline); updateLogSystem('外部數據已成功還原');
-            } catch (err) { alert('檔案格式錯誤。'); }
+    function normalizePartKey(pno) {
+      return String(pno || "").replace(/\s+/g, "").toUpperCase();
+    }
+
+    function parseInventoryCsv(csvText) {
+      const lines = csvText.split(/\r?\n/);
+      let printDate = "";
+      let headerIdx = -1;
+      let colMap = {};
+
+      for (let i = 0; i < Math.min(lines.length, 40); i++) {
+        const cols = parseCsvLine(lines[i]);
+        if (cols[0] === "印表日") {
+          printDate = cols.slice(1).find(Boolean) || "";
+        }
+        if (cols.includes("零件代號") && cols.includes("庫存")) {
+          headerIdx = i;
+          cols.forEach((h, idx) => { colMap[h.trim()] = idx; });
+          break;
+        }
+      }
+
+      if (headerIdx === -1) return { map: {}, count: 0, printDate };
+
+      const iCode = colMap["零件代號"];
+      const iRack = colMap["儲位#"];
+      const iStock = colMap["庫存"];
+      const iPrice = colMap["訂價"];
+      const iAvgCost = colMap["平均成本"];
+      const iSafety = colMap["安全存量"];
+
+      const map = {};
+      let count = 0;
+      for (let i = headerIdx + 1; i < lines.length; i++) {
+        if (!lines[i].trim()) continue;
+        const cols = parseCsvLine(lines[i]);
+        const key = normalizePartKey(cols[iCode]);
+        if (!key) continue;
+        const stock = parseFloat(cols[iStock]) || 0;
+        const price = Math.round(parseFloat(cols[iPrice]) || 0);
+        const avgCost = parseFloat(cols[iAvgCost]) || 0;
+        const safety = parseFloat(cols[iSafety]) || 0;
+        const rack = (iRack !== undefined ? cols[iRack] : "") || "";
+        map[key] = { rack, stock, price, avgCost, safety };
+        count++;
+      }
+      return { map, count, printDate };
+    }
+
+    function updateInvStatusUI(state, text) {
+      const dot = document.getElementById("invStatusDot");
+      const lbl = document.getElementById("invStatusText");
+      if (dot) dot.className = `inv-status-dot ${state}`;
+      if (lbl) lbl.textContent = text;
+    }
+
+    function loadCachedInventory() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(INV_CACHE_KEY) || "null");
+        if (raw && raw.map) {
+          liveInventoryMap = raw.map;
+          liveInventoryMeta = { synced: true, count: raw.count || 0, printDate: raw.printDate || "" };
+        }
+      } catch (_) {}
+    }
+
+    function loadLocalInventoryScript() {
+      if (window.TIMING_DB_INVENTORY_CSV) {
+        const parsed = parseInventoryCsv(window.TIMING_DB_INVENTORY_CSV);
+        if (parsed.count > 0) {
+          liveInventoryMap = parsed.map;
+          liveInventoryMeta = { synced: true, count: parsed.count, printDate: parsed.printDate };
+          const dateTag = parsed.printDate ? `｜表單 ${parsed.printDate}` : "";
+          updateInvStatusUI("ok", `本機庫存已載入（${parsed.count} 筆${dateTag}）`);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    async function syncGoogleSheetInventory(manual = false) {
+      if (!manual) loadLocalInventoryScript();
+      if (manual) updateInvStatusUI("loading", "正在同步公司雲端庫存...");
+      try {
+        const url = manual ? `${GOOGLE_SHEET_CSV_URL}&_t=${Date.now()}` : GOOGLE_SHEET_CSV_URL;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        const parsed = parseInventoryCsv(text);
+        if (parsed.count > 0) {
+          liveInventoryMap = parsed.map;
+          liveInventoryMeta = { synced: true, count: parsed.count, printDate: parsed.printDate };
+          try {
+            localStorage.setItem(INV_CACHE_KEY, JSON.stringify(parsed));
+          } catch (_) {}
+          const dateTag = parsed.printDate ? `｜表單 ${parsed.printDate}` : "";
+          updateInvStatusUI("ok", `雲端庫存已同步（${parsed.count} 筆${dateTag}）`);
+          if (currentDataset) render();
+          if (quoteRows.length) {
+            quoteRows.forEach(r => {
+              if (!unitPrices[normalizePartKey(r.selectedPartNo)]) {
+                r.unitPrice = getSavedPrice(r.selectedPartNo);
+              }
+            });
+            renderQuoteTable();
+          }
+          if (manual) showToast(`已同步最新雲端庫存與訂價（共 ${parsed.count} 筆）`);
+        } else {
+          throw new Error("CSV 欄位解析為空");
+        }
+      } catch (err) {
+        if (!liveInventoryMeta.synced) loadLocalInventoryScript();
+        if (!liveInventoryMeta.synced) loadCachedInventory();
+        if (liveInventoryMeta.synced) {
+          const dateTag = liveInventoryMeta.printDate ? `｜表單 ${liveInventoryMeta.printDate}` : "";
+          updateInvStatusUI("ok", `本機庫存已載入（${liveInventoryMeta.count} 筆${dateTag}）`);
+          if (currentDataset) render();
+        } else {
+          updateInvStatusUI("err", "雲端庫存連線失敗（請雙擊 點我更新庫存.bat）");
+        }
+        if (manual) showToast("本機 file:// 受瀏覽器限制，請雙擊資料夾內的「點我更新庫存.bat」同步最新試算表");
+      }
+    }
+
+    function getLiveInfo(item) {
+      const key = normalizePartKey(item.partNo);
+      const live = liveInventoryMap[key];
+      if (live) {
+        const low = live.safety > 0 ? live.stock <= live.safety : live.stock <= 2;
+        return { rack: live.rack || item.rack || "", stock: live.stock, low, price: live.price, fromCloud: true };
+      }
+      if (liveInventoryMeta.synced) {
+        // 試算表篩選條件為「庫存不為零」，查不到即代表目前現場庫存為 0
+        return { rack: item.rack || "", stock: 0, low: true, price: 0, fromCloud: true };
+      }
+      return { rack: item.rack || "", stock: item.stock, low: Boolean(item.low), price: 0, fromCloud: false };
+    }
+
+    async function loadJson(path, fallback) {
+      try {
+        const res = await fetch(path, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } catch (err) {
+        if (fallback) return fallback;
+        throw err;
+      }
+    }
+
+    function isDiffItem(item) {
+      return Boolean(item.diff || item.type === "diff");
+    }
+
+    function getItemCategory(item) {
+      if (isDiffItem(item)) return "diff";
+      if (item.type === "chem") return "chem";
+      return "std";
+    }
+
+    function getCategoryLabel(cat) {
+      if (cat === "diff") return "⚠ 差異件";
+      if (cat === "chem") return "耗材";
+      return "標準件";
+    }
+
+    // 建立「目前車型專屬」的料號 -> 爆炸圖反查表（絕不跨車型污染）
+    async function buildVehiclePartIndex(vehicle) {
+      vehiclePartIndex = {};
+      const diagramModules = (vehicle.modules || []).filter(m => !m.isMasterList);
+      await Promise.all(diagramModules.map(async mod => {
+        try {
+          const ds = await loadJson(mod.dataFile, FALLBACK_DATASETS[mod.dataFile]);
+          (ds.parts || []).forEach(p => {
+            if (p.partNo && !vehiclePartIndex[p.partNo]) {
+              vehiclePartIndex[p.partNo] = { module: mod, pos: String(p.pos) };
+            }
+            if (p.altPartNo && !vehiclePartIndex[p.altPartNo]) {
+              vehiclePartIndex[p.altPartNo] = { module: mod, pos: String(p.pos) };
+            }
+          });
+        } catch (_) {}
+      }));
+    }
+
+    // 解析目前選中零件在「本車型」對應的爆炸圖與圖面 POS
+    function resolveDiagramForPart(item) {
+      // 1. 若目前已經在單張 Service Box 圖表內，直接回傳該圖與自身 POS
+      if (!currentModule.isMasterList) {
+        return {
+          module: currentModule,
+          imageFile: currentDataset.imageFile || currentModule.imageFile,
+          pos: String(item.pos),
+          title: currentModule.title
         };
-        reader.readAsText(file); event.target.value = '';
+      }
+      // 2. 在整合清單內：優先使用顯式指定的 diagramCode（限定在本車型 modules 內查找）
+      if (item.diagramCode) {
+        const mod = (currentVehicle.modules || []).find(m => m.docCode === item.diagramCode);
+        if (mod) {
+          return {
+            module: mod,
+            imageFile: mod.imageFile,
+            pos: String(item.diagramPos || item.pos),
+            title: mod.title
+          };
+        }
+      }
+      // 3. 備援：以料號反查「本車型」已匯入的 Service Box JSON
+      const autoMatch = vehiclePartIndex[item.partNo] || (item.altPartNo && vehiclePartIndex[item.altPartNo]);
+      if (autoMatch) {
+        return {
+          module: autoMatch.module,
+          imageFile: autoMatch.module.imageFile,
+          pos: autoMatch.pos,
+          title: autoMatch.module.title
+        };
+      }
+      return null;
     }
 
-    let logTimer;
-    function updateLogSystem(msg) {
-        const log = document.getElementById('observer-log'); log.textContent = `系統狀態：${msg}`;
-        clearTimeout(logTimer); if (msg !== '所有本機資料已同步') { logTimer = setTimeout(() => { log.textContent = '系統狀態：監聽中'; }, 2000); }
+    async function init() {
+      indexData = await loadJson("INDEX.json", FALLBACK_INDEX);
+      populateVehicleSelect();
+      if (indexData.vehicles && indexData.vehicles.length > 0) {
+        loadLocalInventoryScript();
+        renderHomeVehicleCards();
+        currentVehicle = indexData.vehicles[0];
+        populateModuleSelect();
+        renderVehicleBanner();
+        updateCopyCoordsBtn();
+        await buildVehiclePartIndex(currentVehicle);
+        await loadSelectedModule();
+        syncGoogleSheetInventory(false);
+      }
     }
-</script>
+
+    function populateVehicleSelect() {
+      const sel = document.getElementById("vehicleSelect");
+      sel.innerHTML = indexData.vehicles.map(v =>
+        `<option value="${v.id}">${v.brand} ${v.model} (${v.engine})</option>`
+      ).join("");
+    }
+
+    function populateModuleSelect() {
+      const sel = document.getElementById("moduleSelect");
+      sel.innerHTML = (currentVehicle.modules || []).map(m =>
+        `<option value="${m.docCode}">${m.title}</option>`
+      ).join("");
+    }
+
+    function renderVehicleBanner() {
+      const v = currentVehicle;
+      const sampleVinChip = v.sampleVin
+        ? `<span class="meta-chip">範例車身碼：<strong style="cursor:pointer;" title="點擊複製範例車身碼" onclick="copyPart(event, '${v.sampleVin}')">${v.sampleVin}</strong></span>`
+        : "";
+      document.getElementById("vehicleMeta").innerHTML = `
+        <span class="meta-chip">車型：<strong>${v.brand} ${v.model}</strong></span>
+        <span class="meta-chip">引擎碼：<strong>${v.engineDesc || v.engine}</strong></span>
+        <span class="meta-chip">VIN 前8碼：<strong>${(v.vinPrefix || []).join(" / ")}</strong></span>
+        ${sampleVinChip}
+        <span class="meta-chip">DAM 分水嶺：<strong>${v.damThreshold || "—"}</strong></span>
+      `;
+      document.getElementById("damWarning").textContent = `⚠ ${v.damNote || "請核對實車料號與 DAM 分水嶺"}`;
+    }
+
+    async function onVehicleChange(keepVinInput = false) {
+      const vid = document.getElementById("vehicleSelect").value;
+      currentVehicle = indexData.vehicles.find(v => v.id === vid) || indexData.vehicles[0];
+      if (!keepVinInput && currentVehicle.sampleVin) {
+        document.getElementById("vinInput").value = currentVehicle.sampleVin;
+      }
+      populateModuleSelect();
+      renderVehicleBanner();
+      await buildVehiclePartIndex(currentVehicle);
+      await loadSelectedModule();
+      if (mainTab === "home") switchMainTab("guide");
+    }
+
+    async function onModuleChange() {
+      await loadSelectedModule();
+    }
+
+    async function jumpToModule(docCode, targetPos) {
+      const sel = document.getElementById("moduleSelect");
+      sel.value = docCode;
+      await loadSelectedModule(targetPos);
+    }
+
+    async function loadSelectedModule(targetPos = null) {
+      const docCode = document.getElementById("moduleSelect").value;
+      currentModule = currentVehicle.modules.find(m => m.docCode === docCode) || currentVehicle.modules[0];
+      currentDataset = await loadJson(currentModule.dataFile, FALLBACK_DATASETS[currentModule.dataFile]);
+      currentFilter = "all";
+      isZoomed = false;
+      updateZoomButton();
+      const parts = currentDataset.parts || [];
+      if (targetPos && parts.some(p => String(p.pos) === String(targetPos))) {
+        selectedPos = String(targetPos);
+      } else {
+        selectedPos = parts.length > 0 ? String(parts[0].pos) : null;
+      }
+      document.getElementById("leftPanelTitle").textContent = currentDataset.title || currentModule.title;
+      render();
+    }
+
+    function renderFilterPills() {
+      const parts = currentDataset.parts || [];
+      const diffCount = parts.filter(p => getItemCategory(p) === "diff").length;
+      const stdCount = parts.filter(p => getItemCategory(p) === "std").length;
+      const chemCount = parts.filter(p => getItemCategory(p) === "chem").length;
+
+      const pills = [
+        { key: "all", label: `全部 (${parts.length})` },
+        { key: "diff", label: `差異件 (${diffCount})` },
+        { key: "std", label: `標準件 (${stdCount})` }
+      ];
+      if (chemCount > 0) {
+        pills.push({ key: "chem", label: `耗材 (${chemCount})` });
+      }
+
+      document.getElementById("filterPills").innerHTML = pills.map(p => `
+        <button class="pill ${currentFilter === p.key ? 'active' : ''}" onclick="setFilter('${p.key}')">${p.label}</button>
+      `).join("");
+    }
+
+    function render() {
+      if (!currentDataset) return;
+      renderFilterPills();
+
+      const parts = currentDataset.parts || [];
+      const filtered = parts.filter(item =>
+        currentFilter === "all" ? true : getItemCategory(item) === currentFilter
+      );
+
+      const tbody = document.getElementById("partsTbody");
+      tbody.innerHTML = filtered.map(item => {
+        const cat = getItemCategory(item);
+        const posStr = String(item.pos);
+        const isActive = posStr === selectedPos;
+        const info = getLiveInfo(item);
+        const rackHtml = info.rack
+          ? `<span class="rack-cell">${info.rack}</span>`
+          : `<span class="muted-dash">—</span>`;
+        const stockHtml = (typeof info.stock === "number")
+          ? `<span class="stock-badge ${info.low ? 'stock-low' : ''}">${info.stock === 0 ? '0 (無貨)' : (info.low ? info.stock + ' (告急)' : info.stock)}</span>`
+          : `<span class="muted-dash">—</span>`;
+        const altHtml = item.altPartNo
+          ? `<span class="alt-part">替代/經濟件: ${item.altPartNo}</span>`
+          : "";
+
+        let refBadgeHtml = "";
+        if (currentModule.isMasterList) {
+          const resolved = resolveDiagramForPart(item);
+          if (resolved) {
+            refBadgeHtml = `<br><span class="diagram-ref-badge">圖面 ${resolved.module.docCode} · POS ${resolved.pos}</span>`;
+          }
+        }
+
+        const tipHtml = item.tip
+          ? `<br><span class="inline-tip-badge">💡 ${item.tip}</span>`
+          : "";
+
+        return `
+          <tr class="${isActive ? 'active' : ''}" onclick="selectPart('${posStr}')">
+            <td style="text-align:center; font-weight:800; color:${cat === 'diff' ? '#fbbf24' : '#93a1b2'}">
+              ${posStr}
+            </td>
+            <td>
+              <span class="tag tag-${cat}">${getCategoryLabel(cat)}</span>
+            </td>
+            <td>
+              <span class="part-no">${item.partNo}</span>
+              <button class="copy-btn" onclick="copyPart(event, '${item.partNo}')">複製</button>
+              ${altHtml}
+            </td>
+            <td style="font-weight:600;">${item.name}${refBadgeHtml}${tipHtml}</td>
+            <td>${item.qty}</td>
+            <td>${rackHtml}</td>
+            <td>${stockHtml}</td>
+          </tr>
+        `;
+      }).join("");
+
+      renderVisual();
+    }
+
+    function selectPart(posStr) {
+      selectedPos = String(posStr);
+      render();
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      render();
+    }
+
+    function switchView(view) {
+      currentView = view;
+      document.getElementById("tabExploded").classList.toggle("active", view === "exploded");
+      document.getElementById("tabPhoto").classList.toggle("active", view === "photo");
+      renderVisual();
+    }
+
+    function toggleZoom() {
+      isZoomed = !isZoomed;
+      updateZoomButton();
+      const canvas = document.querySelector("#diagramStage .diagram-canvas");
+      if (canvas) canvas.classList.toggle("zoomed", isZoomed);
+    }
+
+    // 原廠爆炸圖 POS 編號百分比座標表（依 docCode:pos 對應，縮放時自動等比定位）
+    const DIAGRAM_POS_COORDS = {
+      // 2008 (A94F)
+      "A94F_008A04A:13": { x: 35.5, y: 52.0 },
+      "A94F_008A04A:05": { x: 17.0, y: 30.0 },
+      "A94F_008A04A:06": { x: 42.5, y: 38.2 },
+      "A94F_008A04A:07": { x: 26.5, y: 50.8 },
+      "A94F_008A04A:08": { x: 21.8, y: 37.6 },
+      "A94F_005A04A:04": { x: 34.0, y: 37.8 },
+      "A94F_005A04A:07": { x: 20.8, y: 21.8 },
+      "A94F_005A04A:70": { x: 16.5, y: 29.0 },
+      "A94F_445E05B:02": { x: 35.6, y: 39.6 },
+      "A94F_445E05B:01": { x: 53.5, y: 30.2 },
+      "A94F_445E05B:70": { x: 69.2, y: 42.5 },
+      "A94F_001C04A:09": { x: 56.0, y: 34.8 },
+      "A94F_001C04A:07": { x: 37.2, y: 39.2 },
+      "A94F_001C04A:10": { x: 52.5, y: 34.0 },
+      "A94F_001C04A:11": { x: 39.6, y: 35.0 },
+      "A94F_002A04A:14": { x: 19.3, y: 27.9 },
+      "A94F_002A04A:02": { x: 38.0, y: 57.4 },
+      "A94F_111A44A:03": { x: 33.8, y: 32.3 },
+      "A94F_111A44A:02": { x: 22.8, y: 30.2 },
+      "A94F_112A04A:04": { x: 65.4, y: 45.4 },
+      "A94F_112A04A:01": { x: 47.5, y: 51.0 },
+      "A94F_112A04A:02": { x: 41.8, y: 47.4 },
+      "A94F_112A04A:03": { x: 26.8, y: 37.5 },
+      // 408 (P54)
+      "P54E_008A03A:13": { x: 32.0, y: 54.8 },
+      "P54E_008A03A:05": { x: 29.2, y: 34.8 },
+      "P54E_008A03A:06": { x: 21.3, y: 25.8 },
+      "P54E_008A03A:07": { x: 26.5, y: 50.6 },
+      "P54E_008A03A:08": { x: 23.2, y: 39.4 },
+      "P54E_005A03A:04": { x: 34.2, y: 37.5 },
+      "P54E_005A03A:07": { x: 21.5, y: 14.0 },
+      "P54E_005A03A:70": { x: 18.8, y: 21.0 },
+      "P54E_445E01A:02": { x: 14.8, y: 28.2 },
+      "P54E_445E01A:01": { x: 40.5, y: 18.5 },
+      "P54E_001C03A:09": { x: 55.2, y: 34.0 },
+      "P54E_001C03A:07": { x: 37.2, y: 33.8 },
+      "P54E_002A03A:14": { x: 26.0, y: 34.8 },
+      "P54E_002A03A:02": { x: 46.8, y: 55.2 },
+      "P54E_111A43A:03": { x: 35.4, y: 44.0 },
+      "P54E_111A43A:02": { x: 22.8, y: 37.2 },
+      "P54E_112A03A:04": { x: 60.5, y: 56.8 },
+      "P54E_112A03A:01": { x: 47.6, y: 51.0 },
+      "P54E_112A03A:02": { x: 41.8, y: 47.4 },
+      // 308 (T9)
+      "T9F_008A05A:13": { x: 35.5, y: 54.0 },
+      "T9F_008A05A:05": { x: 17.0, y: 30.0 },
+      "T9F_008A05A:06": { x: 42.5, y: 38.2 },
+      "T9F_008A05A:07": { x: 26.5, y: 50.8 },
+      "T9F_008A05A:08": { x: 21.8, y: 37.6 },
+      "T9F_005A05A:04": { x: 34.4, y: 30.8 },
+      "T9F_005A05A:07": { x: 21.5, y: 14.0 },
+      "T9F_005A05A:70": { x: 18.0, y: 22.8 },
+      "T9F_445E04A:02": { x: 35.6, y: 39.6 },
+      "T9F_445E04A:01": { x: 53.5, y: 30.2 },
+      "T9F_001C05A:09": { x: 56.0, y: 34.8 },
+      "T9F_001C05A:10": { x: 52.5, y: 34.0 },
+      "T9F_002A05A:14": { x: 19.3, y: 27.9 },
+      "T9F_002A05A:02": { x: 38.0, y: 57.4 },
+      "T9F_111A46A:03": { x: 33.8, y: 32.3 },
+      "T9F_112A05A:04": { x: 65.4, y: 45.4 },
+      "T9F_112A05A:01": { x: 47.5, y: 51.0 },
+      // 208 (A9F)
+      "A9F_008A22A:13": { x: 35.5, y: 52.0 },
+      "A9F_008A22A:05": { x: 17.0, y: 30.0 },
+      "A9F_008A22A:06": { x: 42.5, y: 38.2 },
+      "A9F_008A22A:07": { x: 26.5, y: 50.8 },
+      "A9F_008A22A:08": { x: 21.8, y: 37.6 },
+      "A9F_005A22A:04": { x: 34.0, y: 37.8 },
+      "A9F_005A22A:07": { x: 20.8, y: 21.8 },
+      "A9F_005A22A:70": { x: 16.5, y: 29.0 },
+      "A9F_445E03B:02": { x: 35.6, y: 39.6 },
+      "A9F_445E03B:01": { x: 53.5, y: 30.2 },
+      "A9F_001C22A:09": { x: 56.0, y: 34.8 },
+      "A9F_001C22A:10": { x: 52.5, y: 34.0 },
+      "A9F_002A22A:14": { x: 19.3, y: 27.9 },
+      "A9F_002A22A:02": { x: 38.0, y: 57.4 },
+      "A9F_111A48A:03": { x: 33.8, y: 32.3 },
+      "A9F_112A22A:04": { x: 65.4, y: 45.4 },
+      "A9F_112A22A:01": { x: 47.5, y: 51.0 },
+      // 2008 二代 (P24E)
+      "P24E_008A03A:13": { x: 32.0, y: 54.8 },
+      "P24E_008A03A:05": { x: 29.2, y: 34.8 },
+      "P24E_008A03A:06": { x: 21.3, y: 25.8 },
+      "P24E_008A03A:07": { x: 26.5, y: 50.6 },
+      "P24E_008A03A:08": { x: 23.2, y: 39.4 },
+      "P24E_005A01B:04": { x: 34.2, y: 37.5 },
+      "P24E_005A01B:07": { x: 21.5, y: 14.0 },
+      "P24E_005A01B:70": { x: 18.8, y: 21.0 },
+      "P24E_445E10A:02": { x: 20.0, y: 40.8 },
+      "P24E_445E10A:01": { x: 58.2, y: 27.2 },
+      "P24E_001C03A:09": { x: 55.2, y: 34.0 },
+      "P24E_001C03A:10": { x: 52.0, y: 30.2 },
+      "P24E_002A03B:14": { x: 26.0, y: 34.8 },
+      "P24E_002A03B:02": { x: 46.8, y: 55.2 },
+      "P24E_111A42B:03": { x: 35.4, y: 44.0 },
+      "P24E_112A03A:04": { x: 65.4, y: 45.4 },
+      "P24E_112A03A:01": { x: 47.6, y: 51.0 }
+    };
+
+    const COORD_STORAGE_KEY = "TIMING_GUIDE_CUSTOM_COORDS_V1";
+    let isCalibrating = false;
+    let customCoords = loadCustomCoords();
+
+    function loadCustomCoords() {
+      try {
+        return JSON.parse(localStorage.getItem(COORD_STORAGE_KEY) || "{}");
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveCustomCoord(key, x, y) {
+      customCoords[key] = { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
+      try {
+        localStorage.setItem(COORD_STORAGE_KEY, JSON.stringify(customCoords));
+      } catch (_) {}
+      updateCopyCoordsBtn();
+    }
+
+    function updateCopyCoordsBtn() {
+      const btn = document.getElementById("btnCopyCoords");
+      const count = Object.keys(customCoords).length;
+      if (btn) {
+        btn.classList.toggle("hidden", count === 0);
+        btn.textContent = `📋 複製校正座標 (${count})`;
+      }
+    }
+
+    function toggleCalibrate() {
+      isCalibrating = !isCalibrating;
+      const btn = document.getElementById("btnCalibrate");
+      btn.classList.toggle("active", isCalibrating);
+      btn.textContent = isCalibrating ? "🎯 校正中（請點圖面）" : "🎯 校正定位點";
+      renderVisual();
+      if (isCalibrating) {
+        showToast("校正模式已開：直接點擊爆炸圖上的目標位置即可移動紅圈並自動存檔");
+      }
+    }
+
+    function copyCalibratedCoords() {
+      const json = JSON.stringify(customCoords, null, 2);
+      navigator.clipboard.writeText(json).then(() => {
+        showToast(`已複製 ${Object.keys(customCoords).length} 筆校正座標！可直接貼給我寫入程式`);
+      });
+    }
+
+    function getDiagramCoord(docCode, pos) {
+      const p = String(pos).padStart(2, "0");
+      const k1 = `${docCode}:${p}`;
+      const k2 = `${docCode}:${pos}`;
+      return customCoords[k1] || customCoords[k2] || DIAGRAM_POS_COORDS[k1] || DIAGRAM_POS_COORDS[k2] || null;
+    }
+
+    function updateZoomButton() {
+      const btn = document.getElementById("btnZoom");
+      btn.textContent = isZoomed ? "原圖縮放：170%" : "原圖縮放：100%";
+      btn.classList.toggle("active", isZoomed);
+    }
+
+    function renderVisual() {
+      const parts = currentDataset.parts || [];
+      const item = parts.find(p => String(p.pos) === selectedPos) || parts[0];
+      if (!item) return;
+
+      const resolved = resolveDiagramForPart(item);
+      const locator = document.getElementById("diagramLocator");
+      const stage = document.getElementById("diagramStage");
+      const detail = document.getElementById("detailCard");
+      const photoSlot = document.getElementById("photoSlot");
+      const cat = getItemCategory(item);
+      const masterMod = (currentVehicle.modules || []).find(m => m.isMasterList);
+
+      // 更新右側標題與圖面定位條
+      if (resolved) {
+        document.getElementById("rightPanelTitle").textContent = `爆炸圖定位（${resolved.module.docCode}）`;
+        let actionBtn = "";
+        if (currentModule.isMasterList) {
+          actionBtn = `<button class="jump-btn" onclick="jumpToModule('${resolved.module.docCode}', '${resolved.pos}')">檢視此圖完整料號 →</button>`;
+        } else if (masterMod) {
+          actionBtn = `<button class="jump-btn" onclick="jumpToModule('${masterMod.docCode}')">← 返回核心整合清單</button>`;
+        }
+        locator.innerHTML = `
+          <div class="locator-info">
+            <span class="pos-pill">圖面 POS ${resolved.pos}</span>
+            <span style="color:#e2e8f0; font-weight:600;">${resolved.title}</span>
+          </div>
+          ${actionBtn}
+        `;
+      } else {
+        document.getElementById("rightPanelTitle").textContent = "零件說明與單件核對";
+        locator.innerHTML = `
+          <div class="locator-info">
+            <span class="pos-pill" style="background:#38bdf8;">無對應爆炸圖</span>
+            <span style="color:#93a1b2;">${cat === "chem" ? "通用化學耗材，請以料號與實拍圖核對" : "本車型尚未匯入此零件所屬之 Service Box PDF"}</span>
+          </div>
+        `;
+      }
+
+      // 更新右側圖面區
+      const renderPartPhoto = (fallbackHtml) => {
+        const photoJpg = `images/${item.partNo}.jpg`;
+        const photoPng = `images/${item.partNo}.png`;
+        stage.classList.add("has-image");
+        stage.innerHTML = "";
+        const canvas = document.createElement("div");
+        canvas.className = `diagram-canvas ${isZoomed ? "zoomed" : ""}`;
+        const img = document.createElement("img");
+        img.src = photoJpg;
+        img.alt = `${item.name} (${item.partNo}) 實拍圖`;
+        img.className = "diagram-img";
+        img.style.maxHeight = "420px";
+        img.style.objectFit = "contain";
+        let triedPng = false;
+        img.onerror = () => {
+          if (!triedPng) {
+            triedPng = true;
+            img.src = photoPng;
+            return;
+          }
+          stage.classList.remove("has-image");
+          stage.innerHTML = fallbackHtml;
+        };
+        canvas.appendChild(img);
+        stage.appendChild(canvas);
+      };
+
+      if (currentView === "exploded") {
+        if (resolved && resolved.imageFile) {
+          stage.classList.add("has-image");
+          stage.innerHTML = "";
+          const canvas = document.createElement("div");
+          canvas.className = `diagram-canvas ${isZoomed ? "zoomed" : ""} ${isCalibrating ? "calibrating" : ""}`;
+
+          if (isCalibrating) {
+            canvas.onclick = (e) => {
+              const rect = canvas.getBoundingClientRect();
+              const x = ((e.clientX - rect.left) / rect.width) * 100;
+              const y = ((e.clientY - rect.top) / rect.height) * 100;
+              const coordKey = `${resolved.module.docCode}:${String(resolved.pos).padStart(2, "0")}`;
+              saveCustomCoord(coordKey, x, y);
+              renderVisual();
+              showToast(`已存檔 ${coordKey} → (${x.toFixed(1)}%, ${y.toFixed(1)}%)`);
+            };
+          }
+
+          const img = document.createElement("img");
+          img.src = resolved.imageFile;
+          img.alt = `${resolved.title} 爆炸圖`;
+          img.className = "diagram-img";
+          img.onerror = () => {
+            stage.classList.remove("has-image");
+            stage.innerHTML = `
+              <div class="diagram-placeholder">
+                找不到爆炸圖 <code>${resolved.imageFile}</code><br>
+                請確認已從對應 PDF 第 1 頁匯出該圖檔。
+              </div>
+            `;
+          };
+          canvas.appendChild(img);
+
+          // 若有該圖面 POS 座標，直接疊加紅橘閃爍定位圈與編號標籤
+          const coord = getDiagramCoord(resolved.module.docCode, resolved.pos);
+          if (coord) {
+            const marker = document.createElement("div");
+            marker.className = "pos-marker";
+            marker.style.left = `${coord.x}%`;
+            marker.style.top = `${coord.y}%`;
+            marker.innerHTML = `<div class="pos-marker-tag">POS ${resolved.pos}｜${item.name}</div>`;
+            canvas.appendChild(marker);
+          }
+
+          stage.appendChild(canvas);
+        } else {
+          // 無對應爆炸圖（如密封膠、煞車清洗劑等耗材）→ 自動直接顯示單件實拍圖！
+          renderPartPhoto(`
+            <div class="diagram-placeholder">
+              <div style="font-size:15px; font-weight:700; color:#f59e0b; margin-bottom:6px;">
+                ${item.name}（${item.partNo}）
+              </div>
+              此項目無對應引擎爆炸圖。<br>
+              放入 <code>images/${item.partNo}.jpg</code> 後此處將自動顯示實拍圖。
+            </div>
+          `);
+        }
+      } else {
+        renderPartPhoto(`
+          <div class="diagram-placeholder">
+            <div style="font-size:15px; font-weight:700; color:#f59e0b; margin-bottom:6px;">
+              POS ${item.pos}｜${item.name}
+            </div>
+            <div style="margin-bottom:8px;">料號：<code>${item.partNo}</code></div>
+            只要把實拍照片放進 <code>images/</code> 資料夾並命名為<br>
+            <code>${item.partNo}.jpg</code> 或 <code>${item.partNo}.png</code>，<br>
+            重新整理後這裡就會自動顯示！
+          </div>
+        `);
+      }
+
+      // 更新底部詳細資訊卡
+      detail.className = `detail-card ${cat === "diff" ? "is-diff" : ""}`;
+      const diffAlertHtml = cat === "diff"
+        ? `<div class="detail-diff-alert">⚠ 高風險差異件防呆提醒：領料前務必核對實車年份、DAM 分水嶺與外觀型式！</div>`
+        : "";
+      const info = getLiveInfo(item);
+      const rackMeta = info.rack ? `<span>層架：<strong style="color:#f59e0b">${info.rack}</strong></span>` : "";
+      const stockMeta = (typeof info.stock === "number")
+        ? `<span>庫存：<strong style="color:${info.low ? '#f87171' : '#34d399'}">${info.stock === 0 ? '0（無貨）' : (info.low ? info.stock + '（告急）' : info.stock)}</strong></span>`
+        : "";
+      const priceMeta = info.price > 0
+        ? `<span>原廠訂價：<strong style="color:#34d399; font-family:Consolas,monospace;">NT$ ${info.price.toLocaleString()}</strong></span>`
+        : "";
+      const altMeta = item.altPartNo
+        ? `<span>替代/經濟件：<strong style="color:#38bdf8; font-family:Consolas,monospace;">${item.altPartNo}</strong></span>`
+        : "";
+
+      detail.innerHTML = `
+        <h3>
+          <span>POS ${item.pos}｜${item.name}</span>
+          <span class="detail-partno">${item.partNo}</span>
+        </h3>
+        ${diffAlertHtml}
+        <div class="detail-note">${item.note || "無額外備註。"}</div>
+        <div class="detail-meta">
+          <span>屬性：<strong style="color:${cat === 'diff' ? '#fbbf24' : (cat === 'chem' ? '#38bdf8' : '#34d399')}">${getCategoryLabel(cat)}</strong></span>
+          <span>數量：<strong>${item.qty}</strong></span>
+          ${rackMeta}
+          ${stockMeta}
+          ${priceMeta}
+          ${altMeta}
+        </div>
+      `;
+
+      photoSlot.innerHTML = `
+        本車型命名空間：<code>${currentVehicle.id}</code> ｜
+        對應爆炸圖：<code>${resolved ? resolved.imageFile : "無"}</code> ｜
+        單件實拍：<code>images/${item.partNo}.jpg</code>
+      `;
+    }
+
+    function copyPart(e, partNo) {
+      e.stopPropagation();
+      navigator.clipboard.writeText(partNo).then(() => showToast(`已複製料號：${partNo}`));
+    }
+
+    function lookupVIN() {
+      const val = document.getElementById("vinInput").value.trim().toUpperCase();
+      if (!val || !indexData) return;
+      const match = indexData.vehicles.find(v =>
+        (v.vinPrefix || []).some(prefix => val.startsWith(prefix.toUpperCase()))
+      );
+      if (match) {
+        document.getElementById("vehicleSelect").value = match.id;
+        onVehicleChange(true);
+        if (mainTab === "home") switchMainTab("guide");
+        showToast(`已鎖定：${match.brand} ${match.model} (${match.engine})`);
+      } else {
+        showToast("INDEX.json 尚未登錄此 VIN 前 8 碼");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1900);
+    }
+
+    /* ============================================================
+       分頁切換與共用輔助
+       ============================================================ */
+    const PRICE_STORAGE_KEY = "TIMING_GUIDE_UNIT_PRICES_V1";
+    let mainTab = "home";
+    let compareFilter = "all";
+    let compareRows = [];
+    let quoteRows = [];
+    let unitPrices = loadSavedPrices();
+
+    function loadSavedPrices() {
+      try {
+        return JSON.parse(localStorage.getItem(PRICE_STORAGE_KEY) || "{}");
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveUnitPrice(partNo, price) {
+      const key = (partNo || "").trim().toUpperCase();
+      if (!key) return;
+      if (price > 0) {
+        unitPrices[key] = price;
+      } else {
+        delete unitPrices[key];
+      }
+      try {
+        localStorage.setItem(PRICE_STORAGE_KEY, JSON.stringify(unitPrices));
+      } catch (_) {}
+    }
+
+    function getSavedPrice(partNo) {
+      const key = normalizePartKey(partNo);
+      if (key && typeof unitPrices[key] === "number" && unitPrices[key] > 0) {
+        return unitPrices[key];
+      }
+      if (key && liveInventoryMap[key] && liveInventoryMap[key].price > 0) {
+        return liveInventoryMap[key].price;
+      }
+      return 0;
+    }
+
+    function resetPricesFromCloud() {
+      let updated = 0;
+      quoteRows.forEach(r => {
+        const key = normalizePartKey(r.selectedPartNo);
+        const live = liveInventoryMap[key];
+        if (live && live.price > 0) {
+          r.unitPrice = live.price;
+          delete unitPrices[key];
+          updated++;
+        }
+      });
+      try {
+        localStorage.setItem(PRICE_STORAGE_KEY, JSON.stringify(unitPrices));
+      } catch (_) {}
+      renderQuoteTable();
+      showToast(`已依雲端試算表訂價更新 ${updated} 項單價！`);
+    }
+
+    const CUSTOM_MEMO_KEY = "TIMING_GUIDE_CUSTOM_MEMO_V1";
+
+    function loadCustomMemo() {
+      const el = document.getElementById("customMemoTextarea");
+      if (!el) return;
+      try {
+        el.value = localStorage.getItem(CUSTOM_MEMO_KEY) || "";
+      } catch (_) {}
+    }
+
+    function saveCustomMemo(val) {
+      try {
+        localStorage.setItem(CUSTOM_MEMO_KEY, val);
+        const st = document.getElementById("customMemoStatus");
+        if (st) st.textContent = "已自動存檔（" + new Date().toTimeString().slice(0, 8) + "）";
+      } catch (_) {}
+    }
+
+    function copyCustomMemo() {
+      const el = document.getElementById("customMemoTextarea");
+      if (!el || !el.value.trim()) {
+        showToast("目前筆記內容是空的");
+        return;
+      }
+      navigator.clipboard.writeText(el.value).then(() => showToast("已複製備忘筆記！"));
+    }
+
+    const HERO_IMAGES = [
+      { src: "images/hero_timing_cutaway.jpeg", caption: "圖一：1.2L (EB2) 濕式正時皮帶側面剖面總覽" },
+      { src: "images/hero_timing_diagram.png", caption: "圖二：1.2L 正時皮帶零件對照示意圖" }
+    ];
+    let currentLightboxIdx = 0;
+
+    function openHeroLightbox(idx) {
+      currentLightboxIdx = idx;
+      const item = HERO_IMAGES[idx];
+      document.getElementById("lightboxImg").src = item.src;
+      document.getElementById("lightboxCaption").textContent = `${item.caption} (${idx + 1}/${HERO_IMAGES.length})`;
+      document.getElementById("heroLightbox").classList.remove("hidden");
+    }
+
+    function stepHeroLightbox(delta) {
+      const next = (currentLightboxIdx + delta + HERO_IMAGES.length) % HERO_IMAGES.length;
+      openHeroLightbox(next);
+    }
+
+    function closeHeroLightbox(e) {
+      if (e && e.target && e.target.id !== "heroLightbox") return;
+      document.getElementById("heroLightbox").classList.add("hidden");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const lb = document.getElementById("heroLightbox");
+      if (!lb || lb.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeHeroLightbox();
+      if (e.key === "ArrowLeft") stepHeroLightbox(-1);
+      if (e.key === "ArrowRight") stepHeroLightbox(1);
+    });
+
+    function renderHomeVehicleCards() {
+      const container = document.getElementById("homeVehicleCards");
+      const countEl = document.getElementById("homeVehicleCount");
+      if (!container || !indexData) return;
+      const list = indexData.vehicles || [];
+      if (countEl) countEl.textContent = `已收錄 ${list.length} 款 1.2L 車型`;
+      container.innerHTML = list.map(v => `
+        <div class="vehicle-entry-card" onclick="enterVehicleFromHome('${v.id}')">
+          <div>
+            <div class="vehicle-entry-title">${v.brand} ${v.model}（${v.engine}）</div>
+            <div class="vehicle-entry-sub">範例 VIN: ${v.sampleVin || (v.vinPrefix || []).join("/")} ｜ DAM: ${v.damThreshold || "—"}</div>
+          </div>
+          <span class="vehicle-entry-arrow">進入導覽 →</span>
+        </div>
+      `).join("");
+    }
+
+    async function enterVehicleFromHome(vehicleId) {
+      document.getElementById("vehicleSelect").value = vehicleId;
+      await onVehicleChange();
+      switchMainTab("guide");
+    }
+
+    async function lookupHomeVIN() {
+      const val = document.getElementById("homeVinInput").value.trim().toUpperCase();
+      if (!val || !indexData) return;
+      document.getElementById("vinInput").value = val;
+      const match = indexData.vehicles.find(v =>
+        (v.vinPrefix || []).some(prefix => val.startsWith(prefix.toUpperCase()))
+      );
+      if (match) {
+        await enterVehicleFromHome(match.id);
+        showToast(`已鎖定：${match.brand} ${match.model} (${match.engine})`);
+      } else {
+        showToast("INDEX.json 尚未登錄此 VIN 前 8 碼");
+      }
+    }
+
+    function switchMainTab(tab) {
+      mainTab = tab;
+      document.getElementById("mainTabHome").classList.toggle("active", tab === "home");
+      document.getElementById("mainTabGuide").classList.toggle("active", tab === "guide");
+      document.getElementById("mainTabCompare").classList.toggle("active", tab === "compare");
+      document.getElementById("mainTabQuote").classList.toggle("active", tab === "quote");
+      document.getElementById("mainTabMemo").classList.toggle("active", tab === "memo");
+      document.getElementById("homeView").classList.toggle("hidden", tab !== "home");
+      document.getElementById("guideView").classList.toggle("hidden", tab !== "guide");
+      document.getElementById("vehicleBanner").classList.toggle("hidden", tab !== "guide");
+      document.getElementById("compareView").classList.toggle("hidden", tab !== "compare");
+      document.getElementById("quoteView").classList.toggle("hidden", tab !== "quote");
+      document.getElementById("memoView").classList.toggle("hidden", tab !== "memo");
+
+      if (tab === "compare") initCompareTab();
+      if (tab === "quote") initQuoteTab();
+      if (tab === "memo") loadCustomMemo();
+    }
+
+    async function getMasterDatasetForVehicle(vehicle) {
+      const masterMod = (vehicle.modules || []).find(m => m.isMasterList) || (vehicle.modules || [])[0];
+      if (!masterMod) return { parts: [] };
+      return await loadJson(masterMod.dataFile, FALLBACK_DATASETS[masterMod.dataFile]);
+    }
+
+    /* ============================================================
+       分頁 2：純粹乾淨的跨車型對比
+       ============================================================ */
+    async function initCompareTab() {
+      if (!indexData || !indexData.vehicles) return;
+      const selA = document.getElementById("cmpVehicleA");
+      const selB = document.getElementById("cmpVehicleB");
+      if (!selA.options.length) {
+        const opts = indexData.vehicles.map(v =>
+          `<option value="${v.id}">${v.brand} ${v.model} (${v.engine})</option>`
+        ).join("");
+        selA.innerHTML = opts;
+        selB.innerHTML = opts;
+        if (indexData.vehicles.length >= 2) {
+          selA.value = indexData.vehicles[0].id;
+          selB.value = indexData.vehicles[1].id;
+        }
+      }
+      if (!compareRows.length) {
+        await buildCompareRows();
+      }
+    }
+
+    async function onCompareVehicleChange() {
+      await buildCompareRows();
+    }
+
+    async function buildCompareRows() {
+      const idA = document.getElementById("cmpVehicleA").value;
+      const idB = document.getElementById("cmpVehicleB").value;
+      const vA = indexData.vehicles.find(v => v.id === idA) || indexData.vehicles[0];
+      const vB = indexData.vehicles.find(v => v.id === idB) || indexData.vehicles[0];
+
+      document.getElementById("cmpThA").textContent = `${vA.model} (${vA.engine})`;
+      document.getElementById("cmpThB").textContent = `${vB.model} (${vB.engine})`;
+
+      const dsA = await getMasterDatasetForVehicle(vA);
+      const dsB = await getMasterDatasetForVehicle(vB);
+      const mapA = {};
+      const mapB = {};
+      const allPos = [];
+
+      (dsA.parts || []).forEach(p => {
+        const k = String(p.pos);
+        mapA[k] = p;
+        if (!allPos.includes(k)) allPos.push(k);
+      });
+      (dsB.parts || []).forEach(p => {
+        const k = String(p.pos);
+        mapB[k] = p;
+        if (!allPos.includes(k)) allPos.push(k);
+      });
+
+      compareRows = allPos.map(pos => {
+        const pA = mapA[pos] || null;
+        const pB = mapB[pos] || null;
+        const partNoA = pA ? pA.partNo : "";
+        const partNoB = pB ? pB.partNo : "";
+        const qtyA = pA ? pA.qty : 0;
+        const qtyB = pB ? pB.qty : 0;
+        const hasDualSpec = Boolean((pA && pA.altPartNo) || (pB && pB.altPartNo));
+
+        let status = "same";
+        let statusLabel = "✓ 完全共用";
+        if (partNoA !== partNoB) {
+          status = "diff_part";
+          statusLabel = "⚠ 料號不同";
+        } else if (qtyA !== qtyB) {
+          status = "diff_qty";
+          statusLabel = "⚠ 數量不同";
+        } else if (hasDualSpec) {
+          status = "diff_spec";
+          statusLabel = "⚠ 同車雙規格";
+        }
+
+        const note = (pB && pB.note) || (pA && pA.note) || "";
+        return {
+          pos,
+          name: (pB && pB.name) || (pA && pA.name) || "",
+          pA,
+          pB,
+          status,
+          statusLabel,
+          note
+        };
+      });
+
+      renderCompareTable();
+    }
+
+    function setCompareFilter(mode) {
+      compareFilter = mode;
+      document.getElementById("cmpFilterAll").classList.toggle("active", mode === "all");
+      document.getElementById("cmpFilterDiff").classList.toggle("active", mode === "diff");
+      document.getElementById("cmpFilterSame").classList.toggle("active", mode === "same");
+      renderCompareTable();
+    }
+
+    function renderCompareTable() {
+      const tbody = document.getElementById("compareTbody");
+      const visible = compareRows.filter(r => {
+        if (compareFilter === "diff") return r.status !== "same";
+        if (compareFilter === "same") return r.status === "same";
+        return true;
+      });
+
+      tbody.innerHTML = visible.map(r => {
+        const isDiff = r.status !== "same";
+        const tagCls = isDiff ? "tag-diff" : "tag-std";
+        const cellA = r.pA
+          ? `<div class="compare-cell-part">${r.pA.partNo}</div><div class="compare-cell-sub">數量：${r.pA.qty}${r.pA.altPartNo ? "｜另：" + r.pA.altPartNo : ""}</div>`
+          : `<span class="muted-dash">—</span>`;
+        const cellB = r.pB
+          ? `<div class="compare-cell-part">${r.pB.partNo}</div><div class="compare-cell-sub">數量：${r.pB.qty}${r.pB.altPartNo ? "｜另：" + r.pB.altPartNo : ""}</div>`
+          : `<span class="muted-dash">—</span>`;
+
+        return `
+          <tr class="${isDiff ? 'row-diff-bg' : ''}">
+            <td style="text-align:center; font-weight:800; color:${isDiff ? '#fbbf24' : '#93a1b2'}">${r.pos}</td>
+            <td style="font-weight:600;">${r.name}</td>
+            <td>${cellA}</td>
+            <td>${cellB}</td>
+            <td><span class="tag ${tagCls}">${r.statusLabel}</span></td>
+            <td style="font-size:12.5px; color:#cbd5e1; line-height:1.45;">${r.note}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function openInQuoteTab(side) {
+      const targetId = document.getElementById(side === "A" ? "cmpVehicleA" : "cmpVehicleB").value;
+      switchMainTab("quote");
+      const qSel = document.getElementById("quoteVehicleSelect");
+      if (qSel && targetId) {
+        qSel.value = targetId;
+        await buildQuoteRows();
+      }
+    }
+
+    /* ============================================================
+       分頁 3：獨立套餐估價與一鍵生成報價單
+       ============================================================ */
+    async function initQuoteTab() {
+      if (!indexData || !indexData.vehicles) return;
+      const qSel = document.getElementById("quoteVehicleSelect");
+      if (!qSel.options.length) {
+        qSel.innerHTML = indexData.vehicles.map(v =>
+          `<option value="${v.id}">${v.brand} ${v.model} (${v.engine})</option>`
+        ).join("");
+        if (currentVehicle) qSel.value = currentVehicle.id;
+      }
+      if (!quoteRows.length) {
+        await buildQuoteRows();
+      }
+    }
+
+    async function onQuoteVehicleChange() {
+      document.getElementById("quoteSheetContainer").classList.add("hidden");
+      await buildQuoteRows();
+    }
+
+    // 僅為有「可選規格/替代料號」的項目產生下拉選項；單一固定料號回傳 []
+    function getSelectableOptionsForQuotePart(vehicle, part) {
+      const opts = [];
+      const seen = new Set();
+      const add = (partNo, label) => {
+        if (!partNo) return;
+        const code = String(partNo).trim();
+        if (!seen.has(code)) {
+          seen.add(code);
+          opts.push({ partNo: code, label });
+        }
+      };
+
+      // 依已知 1.2L 雙規格 / 可選總成或單片墊片提供清晰選項
+      if (part.partNo === "9676231780") {
+        add("9676231780", "9676231780（塑膠蓋板＋墊片總成｜優先建議）");
+        add("1609587680", "1609587680（總成沒貨時：單換 POS 10 墊片）");
+        add("9814639380", "9814639380（總成沒貨時：POS 10 墊片 RP 現行）");
+      } else if (part.partNo === "9835543580" || part.partNo === "9801728380") {
+        add("9835543580", "9835543580（BOSCH 真空泵｜實務必核對）");
+        add("9801728380", "9801728380（非 BOSCH 真空泵｜實務必核對）");
+      } else if ((part.partNo === "9802595980" || part.partNo === "9817643380") && (vehicle.id.includes("P24E") || vehicle.id.includes("P54"))) {
+        add("9817643380", "9817643380（無橋接｜P24 / P54 預設）");
+        add("9802595980", "9802595980（有橋接｜如實車不同可切此項）");
+      } else if (part.altPartNo) {
+        add(part.partNo, `${part.partNo}（主料號）`);
+        add(part.altPartNo, `${part.altPartNo}（替代/雙規格）`);
+      }
+
+      return opts.length > 1 ? opts : [];
+    }
+
+    async function buildQuoteRows() {
+      const vid = document.getElementById("quoteVehicleSelect").value;
+      const vehicle = indexData.vehicles.find(v => v.id === vid) || indexData.vehicles[0];
+      const ds = await getMasterDatasetForVehicle(vehicle);
+
+      quoteRows = (ds.parts || []).map((p, idx) => {
+        const options = getSelectableOptionsForQuotePart(vehicle, p);
+        return {
+          idx,
+          pos: String(p.pos),
+          name: p.name,
+          checked: true,
+          options, // 有選項時顯示下拉；空陣列則顯示乾淨固定料號
+          isCustom: false,
+          selectedPartNo: p.partNo,
+          qty: p.qty,
+          unitPrice: getSavedPrice(p.partNo)
+        };
+      });
+
+      renderQuoteTable();
+    }
+
+    function toggleAllQuoteItems(flag) {
+      quoteRows.forEach(r => { r.checked = flag; });
+      renderQuoteTable();
+    }
+
+    function renderQuoteTable() {
+      const tbody = document.getElementById("quoteTbody");
+      tbody.innerHTML = quoteRows.map(r => {
+        const hasOptions = r.options.length > 1;
+        const subtotal = r.checked ? (r.qty * r.unitPrice) : 0;
+
+        let partCellHtml = "";
+        if (hasOptions) {
+          const optsHtml = r.options.map(o =>
+            `<option value="${o.partNo}" ${!r.isCustom && r.selectedPartNo === o.partNo ? "selected" : ""}>${o.label}</option>`
+          ).join("") + `<option value="__CUSTOM__" ${r.isCustom ? "selected" : ""}>✏️ 手動輸入已知料號...</option>`;
+
+          const customHtml = r.isCustom
+            ? `<input type="text" class="custom-part-input" placeholder="輸入已知料號" value="${r.selectedPartNo}" oninput="onQuoteCustomPart(${r.idx}, this.value)" />`
+            : "";
+
+          partCellHtml = `
+            <div class="part-picker-wrap">
+              <select class="part-select needs-check" onchange="onQuotePartSelect(${r.idx}, this.value)">
+                ${optsHtml}
+              </select>
+              ${customHtml}
+            </div>
+          `;
+        } else if (r.isCustom) {
+          partCellHtml = `
+            <div class="static-part-row">
+              <input type="text" class="custom-part-input" placeholder="輸入已知料號" value="${r.selectedPartNo}" oninput="onQuoteCustomPart(${r.idx}, this.value)" />
+              <button class="mini-edit-btn" onclick="cancelQuoteCustom(${r.idx})">完成</button>
+            </div>
+          `;
+        } else {
+          partCellHtml = `
+            <div class="static-part-row">
+              <span class="part-no">${r.selectedPartNo}</span>
+              <button class="mini-edit-btn" onclick="enableQuoteCustom(${r.idx})" title="手動修改料號">改</button>
+            </div>
+          `;
+        }
+
+        return `
+          <tr class="${r.checked ? '' : 'row-unchecked'}">
+            <td style="text-align:center;">
+              <input type="checkbox" ${r.checked ? "checked" : ""} onchange="onQuoteCheck(${r.idx}, this.checked)" />
+            </td>
+            <td style="text-align:center; font-weight:800; color:${hasOptions ? '#fbbf24' : '#93a1b2'}">${r.pos}</td>
+            <td style="font-weight:600;">${r.name}</td>
+            <td>${partCellHtml}</td>
+            <td style="text-align:center;">
+              <input type="number" class="num-input qty-input" min="0" value="${r.qty}" oninput="onQuoteQty(${r.idx}, this.value)" />
+            </td>
+            <td style="text-align:right;">
+              <input type="number" class="num-input" min="0" step="10" placeholder="單價" value="${r.unitPrice || ''}" oninput="onQuotePrice(${r.idx}, this.value)" />
+            </td>
+            <td class="subtotal-cell" id="qSub_${r.idx}">NT$ ${subtotal.toLocaleString()}</td>
+          </tr>
+        `;
+      }).join("");
+
+      recalcQuote();
+    }
+
+    function onQuoteCheck(idx, checked) {
+      quoteRows[idx].checked = checked;
+      renderQuoteTable();
+    }
+
+    function onQuotePartSelect(idx, val) {
+      const r = quoteRows[idx];
+      if (val === "__CUSTOM__") {
+        r.isCustom = true;
+        r.selectedPartNo = "";
+        r.unitPrice = 0;
+      } else {
+        r.isCustom = false;
+        r.selectedPartNo = val;
+        r.unitPrice = getSavedPrice(val);
+      }
+      renderQuoteTable();
+    }
+
+    function enableQuoteCustom(idx) {
+      quoteRows[idx].isCustom = true;
+      renderQuoteTable();
+    }
+
+    function cancelQuoteCustom(idx) {
+      quoteRows[idx].isCustom = false;
+      renderQuoteTable();
+    }
+
+    function onQuoteCustomPart(idx, val) {
+      const r = quoteRows[idx];
+      r.selectedPartNo = val.trim().toUpperCase();
+      const saved = getSavedPrice(r.selectedPartNo);
+      if (saved > 0 && r.unitPrice === 0) r.unitPrice = saved;
+      updateQuoteRowSub(idx);
+      recalcQuote();
+    }
+
+    function onQuoteQty(idx, val) {
+      quoteRows[idx].qty = Math.max(0, parseInt(val, 10) || 0);
+      updateQuoteRowSub(idx);
+      recalcQuote();
+    }
+
+    function onQuotePrice(idx, val) {
+      const r = quoteRows[idx];
+      const num = Math.max(0, parseFloat(val) || 0);
+      r.unitPrice = num;
+      saveUnitPrice(r.selectedPartNo, num);
+      updateQuoteRowSub(idx);
+      recalcQuote();
+    }
+
+    function updateQuoteRowSub(idx) {
+      const r = quoteRows[idx];
+      const cell = document.getElementById(`qSub_${idx}`);
+      if (cell) {
+        const sub = r.checked ? (r.qty * r.unitPrice) : 0;
+        cell.textContent = `NT$ ${sub.toLocaleString()}`;
+      }
+    }
+
+    function getQuoteNumbers() {
+      let activeCount = 0;
+      let partsTotal = 0;
+      const items = quoteRows.filter(r => r.checked && r.qty > 0);
+      items.forEach(r => {
+        activeCount++;
+        partsTotal += r.qty * r.unitPrice;
+      });
+      const laborHours = Math.max(0, parseFloat(document.getElementById("laborHoursInput").value) || 0);
+      const laborRate = Math.max(0, parseFloat(document.getElementById("laborRateInput").value) || 0);
+      const labor = Math.round(laborHours * laborRate);
+      const grand = partsTotal + labor;
+      return { items, activeCount, partsTotal, laborHours, laborRate, labor, grand };
+    }
+
+    function recalcQuote() {
+      const q = getQuoteNumbers();
+      document.getElementById("laborComputedDisplay").textContent = `= NT$ ${q.labor.toLocaleString()}`;
+      document.getElementById("quotePartsSubtotal").textContent = `${q.activeCount} 項 ｜ NT$ ${q.partsTotal.toLocaleString()}`;
+      document.getElementById("quoteLaborTotal").textContent = `NT$ ${q.labor.toLocaleString()}`;
+      document.getElementById("quoteGrandTotal").textContent = `NT$ ${q.grand.toLocaleString()}`;
+    }
+
+    function generateQuoteSheet() {
+      const qSel = document.getElementById("quoteVehicleSelect");
+      const vehicleLabel = qSel.options[qSel.selectedIndex]?.text || "";
+      const plate = document.getElementById("quotePlateInput").value.trim() || "—";
+      const customer = document.getElementById("quoteCustomerInput").value.trim() || "—";
+      const vin = document.getElementById("quoteVinInput").value.trim().toUpperCase() || "—";
+      const today = new Date().toISOString().slice(0, 10);
+      const q = getQuoteNumbers();
+
+      const rowsHtml = q.items.map((r, i) => `
+        <tr>
+          <td style="text-align:center;">${i + 1}</td>
+          <td style="font-family:Consolas,monospace; font-weight:700;">${r.selectedPartNo || "(待填)"}</td>
+          <td>${r.name}</td>
+          <td style="text-align:center;">${r.qty}</td>
+          <td style="text-align:right; font-family:Consolas,monospace;">${r.unitPrice.toLocaleString()}</td>
+          <td style="text-align:right; font-family:Consolas,monospace; font-weight:700;">${(r.qty * r.unitPrice).toLocaleString()}</td>
+        </tr>
+      `).join("");
+
+      const laborRowHtml = q.labor > 0 ? `
+        <tr style="background:#fffbeb;">
+          <td style="text-align:center;">工資</td>
+          <td style="font-family:Consolas,monospace; font-weight:700;">LABOR-TB</td>
+          <td><strong>更換正時皮帶全套工資</strong></td>
+          <td style="text-align:center;">${q.laborHours} H</td>
+          <td style="text-align:right; font-family:Consolas,monospace;">${q.laborRate.toLocaleString()}</td>
+          <td style="text-align:right; font-family:Consolas,monospace; font-weight:700;">${q.labor.toLocaleString()}</td>
+        </tr>
+      ` : "";
+
+      const box = document.getElementById("quoteSheetContainer");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div class="quote-sheet-card">
+          <div class="quote-sheet-header">
+            <div>
+              <h2>PEUGEOT / CITROËN 正時皮帶套餐報價單</h2>
+              <div class="quote-sheet-meta">
+                車型規格：<strong>${vehicleLabel}</strong> ｜ 報價日期：${today}<br>
+                客戶名稱：${customer} ｜ 車牌號碼：${plate} ｜ VIN：${vin}
+              </div>
+            </div>
+            <div class="quote-sheet-actions">
+              <button class="btn btn-primary" onclick="copyQuoteText()">📋 複製文字報價單</button>
+              <button class="btn" style="background:#111827; color:#fff;" onclick="window.print()">🖨️ 列印 / 另存 PDF</button>
+              <button class="btn" style="background:#e5e7eb; color:#111827; border-color:#d1d5db;" onclick="document.getElementById('quoteSheetContainer').classList.add('hidden')">收合</button>
+            </div>
+          </div>
+
+          <table class="quote-sheet-table">
+            <thead>
+              <tr>
+                <th style="width:44px; text-align:center;">項次</th>
+                <th style="width:140px;">料號</th>
+                <th>品名</th>
+                <th style="width:55px; text-align:center;">數量</th>
+                <th style="width:95px; text-align:right;">單價 (NT$)</th>
+                <th style="width:105px; text-align:right;">小計 (NT$)</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}${laborRowHtml}</tbody>
+          </table>
+
+          <div class="quote-sheet-footer">
+            <div class="quote-sheet-meta">
+              ※ 備註：本報價單依原廠料號編列，實際施工以實車拆檢為準。
+            </div>
+            <div class="quote-sheet-totals">
+              <div>零件小計：NT$ ${q.partsTotal.toLocaleString()}</div>
+              ${q.labor > 0 ? `<div>施工工資（${q.laborHours}H × ${q.laborRate.toLocaleString()}）：NT$ ${q.labor.toLocaleString()}</div>` : ""}
+              <div class="grand-line">總計金額（含稅）：NT$ ${q.grand.toLocaleString()}</div>
+            </div>
+          </div>
+        </div>
+      `;
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast("已生成報價單！");
+    }
+
+    function copyQuoteText() {
+      const qSel = document.getElementById("quoteVehicleSelect");
+      const vehicleLabel = qSel.options[qSel.selectedIndex]?.text || "";
+      const plate = document.getElementById("quotePlateInput").value.trim();
+      const customer = document.getElementById("quoteCustomerInput").value.trim();
+      const vin = document.getElementById("quoteVinInput").value.trim().toUpperCase();
+      const today = new Date().toISOString().slice(0, 10);
+      const q = getQuoteNumbers();
+
+      const lines = [
+        `【PEUGEOT / CITROËN 正時皮帶套餐報價單】`,
+        `日期：${today}｜車型：${vehicleLabel}`
+      ];
+      if (customer || plate || vin) {
+        lines.push(`客戶：${customer || "-"}｜車牌：${plate || "-"}｜VIN：${vin || "-"}`);
+      }
+      lines.push(`------------------------------`);
+      q.items.forEach((r, i) => {
+        lines.push(`${i + 1}. ${r.name}（${r.selectedPartNo || "待填"}）x${r.qty} = NT$ ${(r.qty * r.unitPrice).toLocaleString()}`);
+      });
+      lines.push(`------------------------------`);
+      lines.push(`零件小計：NT$ ${q.partsTotal.toLocaleString()}`);
+      if (q.labor > 0) lines.push(`更換正時工資（${q.laborHours}H × NT$ ${q.laborRate.toLocaleString()}）：NT$ ${q.labor.toLocaleString()}`);
+      lines.push(`總計金額（含稅）：NT$ ${q.grand.toLocaleString()}`);
+
+      navigator.clipboard.writeText(lines.join("\n")).then(() => showToast("已複製文字報價單！"));
+    }
+
+    init();
+  </script>
 </body>
 </html>

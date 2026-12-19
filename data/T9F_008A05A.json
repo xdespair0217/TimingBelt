@@ -1,0 +1,23 @@
+{
+  "docCode": "T9F_008A05A",
+  "serviceBoxRef": "T9F 0 08A05A",
+  "title": "正時皮帶凸輪軸齒輪",
+  "vehicle": "PEUGEOT 308 (T9)",
+  "engine": "EB2DTS",
+  "imageFile": "images/T9F_008A05A.png",
+  "sourcePdf": "raw_pdfs/308 (T9) - T9F 0 08A05A - 正時皮帶凸輪軸齒輪.pdf",
+  "parts": [
+    { "pos": "01", "partNo": "9814746080", "name": "引擎凸輪軸（ADM 進氣）", "qty": 1, "type": "std", "diff": false, "note": "與 2008 (A94F) 共用。" },
+    { "pos": "02", "partNo": "9801825180", "name": "引擎凸輪軸（ECH 排氣）", "qty": 1, "type": "std", "diff": false, "note": "與 2008 (A94F) 共用。" },
+    { "pos": "03", "partNo": "1613302280", "altPartNo": "1610763380", "name": "凸輪軸鏈輪和螺栓（ADM 進氣）", "qty": 1, "type": "std", "diff": false, "note": "原件 1610763380，RP 現行料號 1613302280（含 A + 5）。" },
+    { "pos": "04", "partNo": "1613293580", "altPartNo": "1608372080", "name": "凸輪軸鏈輪和螺栓（ECH 排氣）", "qty": 1, "type": "std", "diff": false, "note": "原件 1608372080，RP 現行料號 1613293580（含 B + 5）。" },
+    { "pos": "05", "partNo": "1608706680", "name": "凸輪軸皮帶輪螺栓（XE M10X100 L35）", "qty": 2, "type": "std", "diff": false, "note": "三車共用，單車 2 支。" },
+    { "pos": "06", "partNo": "1654514680", "name": "正時皮帶（單條）", "qty": 1, "type": "std", "diff": false, "note": "三車共用。" },
+    { "pos": "07", "partNo": "1608887680", "name": "惰輪", "qty": 1, "type": "std", "diff": false, "note": "三車共用。" },
+    { "pos": "08", "partNo": "1654507680", "altPartNo": "1623068180", "name": "正時皮帶張緊輪", "qty": 1, "type": "std", "diff": false, "note": "原件 1623068180，RP 現行料號 1654507680（三車共用）。" },
+    { "pos": "09", "partNo": "1336L1", "name": "(MUL) 凸緣螺栓（DIAM 8X125-55）", "qty": 2, "type": "std", "diff": false, "note": "三車共用，單車 2 支。" },
+    { "pos": "10", "partNo": "9675873780", "name": "曲軸皮帶輪（正時齒輪）", "qty": 1, "type": "std", "diff": false, "note": "三車共用。" },
+    { "pos": "13", "partNo": "1654516080", "name": "引擎正時組件（6+7+8 套件）", "qty": 1, "type": "std", "diff": false, "note": "1.2L 濕式正時皮帶主套件（三車共用標準件）。" },
+    { "pos": "15", "partNo": "1654512580", "name": "注意事項標籤", "qty": 1, "type": "std", "diff": false, "note": "三車共用。" }
+  ]
+}

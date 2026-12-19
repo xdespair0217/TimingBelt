@@ -1,0 +1,356 @@
+{
+  "version": "1.1",
+  "updatedAt": "2026-12-19",
+  "vehicles": [
+    {
+      "id": "PEUGEOT_2008_A94F_EB2DT",
+      "brand": "PEUGEOT",
+      "model": "2008 (A94F)",
+      "engine": "EB2DT",
+      "engineDesc": "1.2L THP 110 (EB2DT M / Euro 6)",
+      "vinPrefix": ["VF3CUHNV"],
+      "sampleVin": "VF3CUHNVTHY002339",
+      "damThreshold": "1457288",
+      "damNote": "1.2L 差異防呆：請優先核對「橘色標籤」差異件（真空泵 BOSCH/非BOSCH、油汽分離器有橋接 9802595980、汽缸蓋塞、水泵皮帶）",
+      "modules": [
+        {
+          "docCode": "EB2DT_TIMING_12",
+          "title": "★ 正時皮帶 11 項核心料號（跨圖整合清單）",
+          "category": "整合領料清單",
+          "isMasterList": true,
+          "dataFile": "data/EB2DT_TIMING_12.json",
+          "imageFile": "images/A94F_008A04A.png"
+        },
+        {
+          "docCode": "A94F_008A04A",
+          "title": "A94F 0 08A04A - 正時皮帶凸輪軸齒輪",
+          "category": "正時系統",
+          "dataFile": "data/A94F_008A04A.json",
+          "imageFile": "images/A94F_008A04A.png"
+        },
+        {
+          "docCode": "A94F_005A04A",
+          "title": "A94F 0 05A04A - 曲軸",
+          "category": "曲軸與油封",
+          "dataFile": "data/A94F_005A04A.json",
+          "imageFile": "images/A94F_005A04A.png"
+        },
+        {
+          "docCode": "A94F_445E05B",
+          "title": "A94F 4 45E05B - 真空幫浦",
+          "category": "真空系統",
+          "dataFile": "data/A94F_445E05B.json",
+          "imageFile": "images/A94F_445E05B.png"
+        },
+        {
+          "docCode": "A94F_001C04A",
+          "title": "A94F 0 01C04A - 汽缸本體活塞",
+          "category": "汽缸本體",
+          "dataFile": "data/A94F_001C04A.json",
+          "imageFile": "images/A94F_001C04A.png"
+        },
+        {
+          "docCode": "A94F_002A04A",
+          "title": "A94F 0 02A04A - 汽缸蓋 - 罩",
+          "category": "汽缸蓋與膨脹塞",
+          "dataFile": "data/A94F_002A04A.json",
+          "imageFile": "images/A94F_002A04A.png"
+        },
+        {
+          "docCode": "A94F_111A44A",
+          "title": "A94F 1 11A44A - 機油加註口曲軸箱通風管",
+          "category": "油汽分離器",
+          "dataFile": "data/A94F_111A44A.json",
+          "imageFile": "images/A94F_111A44A.png"
+        },
+        {
+          "docCode": "A94F_112A04A",
+          "title": "A94F 1 12A04A - 水泵襯墊出水管",
+          "category": "冷卻系統 / 水泵",
+          "dataFile": "data/A94F_112A04A.json",
+          "imageFile": "images/A94F_112A04A.png"
+        }
+      ]
+    },
+    {
+      "id": "PEUGEOT_408_P54_EB2ADTS",
+      "brand": "PEUGEOT",
+      "model": "408 (P54)",
+      "engine": "EB2ADTS",
+      "engineDesc": "1.2L PureTech 130 (EB2ADTS / Euro 6.3)",
+      "vinPrefix": ["VR3FPHNS"],
+      "sampleVin": "VR3FPHNSTPY573730",
+      "damThreshold": "依實車核對",
+      "damNote": "1.2L 跨車型防呆：408 與 2008 關鍵差異為「油汽分離器密封件無橋接 9817643380」、「真空泵 BOSCH/非BOSCH 雙規格」、「水泵皮帶核對」",
+      "modules": [
+        {
+          "docCode": "P54E_TIMING_11",
+          "title": "★ 正時皮帶 11 項核心料號（跨圖整合清單）",
+          "category": "整合領料清單",
+          "isMasterList": true,
+          "dataFile": "data/P54E_TIMING_11.json",
+          "imageFile": "images/P54E_008A03A.png"
+        },
+        {
+          "docCode": "P54E_008A03A",
+          "title": "P54E 0 08A03A - 正時皮帶凸輪軸齒輪",
+          "category": "正時系統",
+          "dataFile": "data/P54E_008A03A.json",
+          "imageFile": "images/P54E_008A03A.png"
+        },
+        {
+          "docCode": "P54E_005A03A",
+          "title": "P54E 0 05A03A - 曲軸",
+          "category": "曲軸與油封",
+          "dataFile": "data/P54E_005A03A.json",
+          "imageFile": "images/P54E_005A03A.png"
+        },
+        {
+          "docCode": "P54E_445E01A",
+          "title": "P54E 4 45E01A - 真空幫浦",
+          "category": "真空系統",
+          "dataFile": "data/P54E_445E01A.json",
+          "imageFile": "images/P54E_445E01A.png"
+        },
+        {
+          "docCode": "P54E_001C03A",
+          "title": "P54E 0 01C03A - 汽缸本體活塞",
+          "category": "汽缸本體",
+          "dataFile": "data/P54E_001C03A.json",
+          "imageFile": "images/P54E_001C03A.png"
+        },
+        {
+          "docCode": "P54E_002A03A",
+          "title": "P54E 0 02A03A - 汽缸蓋 - 罩",
+          "category": "汽缸蓋與膨脹塞",
+          "dataFile": "data/P54E_002A03A.json",
+          "imageFile": "images/P54E_002A03A.png"
+        },
+        {
+          "docCode": "P54E_111A43A",
+          "title": "P54E 1 11A43A - 機油加註口曲軸箱通風管",
+          "category": "油汽分離器",
+          "dataFile": "data/P54E_111A43A.json",
+          "imageFile": "images/P54E_111A43A.png"
+        },
+        {
+          "docCode": "P54E_112A03A",
+          "title": "P54E 1 12A03A - 水泵襯墊出水管",
+          "category": "冷卻系統 / 水泵",
+          "dataFile": "data/P54E_112A03A.json",
+          "imageFile": "images/P54E_112A03A.png"
+        }
+      ]
+    },
+    {
+      "id": "PEUGEOT_308_T9_EB2DTS",
+      "brand": "PEUGEOT",
+      "model": "308 (T9)",
+      "engine": "EB2DTS",
+      "engineDesc": "1.2L THP 130 (EB2DTS / Euro 6 STT 6速自動)",
+      "vinPrefix": ["VF3LRHNY"],
+      "sampleVin": "VF3LRHNYWHS003723",
+      "damThreshold": "1457189",
+      "damNote": "1.2L 跨車型防呆：308 (T9) 油汽分離器密封件為「有橋接 9802595980」（同 2008，異於 408），真空泵墊片請核對 BOSCH / 非 BOSCH 雙規格",
+      "modules": [
+        {
+          "docCode": "T9F_TIMING_11",
+          "title": "★ 正時皮帶 11 項核心料號（跨圖整合清單）",
+          "category": "整合領料清單",
+          "isMasterList": true,
+          "dataFile": "data/T9F_TIMING_11.json",
+          "imageFile": "images/T9F_008A05A.png"
+        },
+        {
+          "docCode": "T9F_008A05A",
+          "title": "T9F 0 08A05A - 正時皮帶凸輪軸齒輪",
+          "category": "正時系統",
+          "dataFile": "data/T9F_008A05A.json",
+          "imageFile": "images/T9F_008A05A.png"
+        },
+        {
+          "docCode": "T9F_005A05A",
+          "title": "T9F 0 05A05A - 曲軸",
+          "category": "曲軸與油封",
+          "dataFile": "data/T9F_005A05A.json",
+          "imageFile": "images/T9F_005A05A.png"
+        },
+        {
+          "docCode": "T9F_445E04A",
+          "title": "T9F 4 45E04A - 真空幫浦",
+          "category": "真空系統",
+          "dataFile": "data/T9F_445E04A.json",
+          "imageFile": "images/T9F_445E04A.png"
+        },
+        {
+          "docCode": "T9F_001C05A",
+          "title": "T9F 0 01C05A - 汽缸本體活塞",
+          "category": "汽缸本體",
+          "dataFile": "data/T9F_001C05A.json",
+          "imageFile": "images/T9F_001C05A.png"
+        },
+        {
+          "docCode": "T9F_002A05A",
+          "title": "T9F 0 02A05A - 汽缸蓋 - 罩",
+          "category": "汽缸蓋與膨脹塞",
+          "dataFile": "data/T9F_002A05A.json",
+          "imageFile": "images/T9F_002A05A.png"
+        },
+        {
+          "docCode": "T9F_111A46A",
+          "title": "T9F 1 11A46A - 機油加註口曲軸箱通風管",
+          "category": "油汽分離器",
+          "dataFile": "data/T9F_111A46A.json",
+          "imageFile": "images/T9F_111A46A.png"
+        },
+        {
+          "docCode": "T9F_112A05A",
+          "title": "T9F 1 12A05A - 水泵襯墊出水管",
+          "category": "冷卻系統 / 水泵",
+          "dataFile": "data/T9F_112A05A.json",
+          "imageFile": "images/T9F_112A05A.png"
+        }
+      ]
+    },
+    {
+      "id": "PEUGEOT_208_A9F_EB2DT",
+      "brand": "PEUGEOT",
+      "model": "208 (A9F)",
+      "engine": "EB2DT",
+      "engineDesc": "1.2L i THP 110 (EB2DT M / Euro 6 5速手排 STT)",
+      "vinPrefix": ["VF3CCHNV"],
+      "sampleVin": "VF3CCHNV6KW000526",
+      "damThreshold": "1529781",
+      "damNote": "1.2L 跨車型防呆：208 (A9F) 油汽分離器密封件為「有橋接 9802595980」（同 2008 / 308，異於 408），真空泵墊片請核對 BOSCH / 非 BOSCH 雙規格",
+      "modules": [
+        {
+          "docCode": "A9F_TIMING_11",
+          "title": "★ 正時皮帶 11 項核心料號（跨圖整合清單）",
+          "category": "整合領料清單",
+          "isMasterList": true,
+          "dataFile": "data/A9F_TIMING_11.json",
+          "imageFile": "images/A9F_008A22A.png"
+        },
+        {
+          "docCode": "A9F_008A22A",
+          "title": "A9F 0 08A22A - 正時皮帶凸輪軸齒輪",
+          "category": "正時系統",
+          "dataFile": "data/A9F_008A22A.json",
+          "imageFile": "images/A9F_008A22A.png"
+        },
+        {
+          "docCode": "A9F_005A22A",
+          "title": "A9F 0 05A22A - 曲軸",
+          "category": "曲軸與油封",
+          "dataFile": "data/A9F_005A22A.json",
+          "imageFile": "images/A9F_005A22A.png"
+        },
+        {
+          "docCode": "A9F_445E03B",
+          "title": "A9F 4 45E03B - 真空幫浦",
+          "category": "真空系統",
+          "dataFile": "data/A9F_445E03B.json",
+          "imageFile": "images/A9F_445E03B.png"
+        },
+        {
+          "docCode": "A9F_001C22A",
+          "title": "A9F 0 01C22A - 汽缸體活塞",
+          "category": "汽缸本體",
+          "dataFile": "data/A9F_001C22A.json",
+          "imageFile": "images/A9F_001C22A.png"
+        },
+        {
+          "docCode": "A9F_002A22A",
+          "title": "A9F 0 02A22A - 汽缸蓋 - 罩",
+          "category": "汽缸蓋與膨脹塞",
+          "dataFile": "data/A9F_002A22A.json",
+          "imageFile": "images/A9F_002A22A.png"
+        },
+        {
+          "docCode": "A9F_111A48A",
+          "title": "A9F 1 11A48A - 機油加註口曲軸箱通風管",
+          "category": "油汽分離器",
+          "dataFile": "data/A9F_111A48A.json",
+          "imageFile": "images/A9F_111A48A.png"
+        },
+        {
+          "docCode": "A9F_112A22A",
+          "title": "A9F 1 12A22A - 水泵襯墊出水管",
+          "category": "冷卻系統 / 水泵",
+          "dataFile": "data/A9F_112A22A.json",
+          "imageFile": "images/A9F_112A22A.png"
+        }
+      ]
+    },
+    {
+      "id": "PEUGEOT_2008_P24E_EB2ADTX",
+      "brand": "PEUGEOT",
+      "model": "2008 二代 (P24E)",
+      "engine": "EB2ADTX",
+      "engineDesc": "1.2L i THP 155 (EB2ADTX / Euro 6.3 STT 8速自動)",
+      "vinPrefix": ["VR3USHNN"],
+      "sampleVin": "VR3USHNNSNJ527796",
+      "damThreshold": "16419FV",
+      "damNote": "⚠ 1.2L 實務最高頻差異提醒：必優先核對「油汽分離器密封件（無橋接 9817643380 vs 有橋接 9802595980）」與「真空泵墊片（BOSCH 9835543580 vs 非 BOSCH 9801728380）」",
+      "modules": [
+        {
+          "docCode": "P24E_TIMING_11",
+          "title": "★ 正時皮帶 11 項核心料號（跨圖整合清單）",
+          "category": "整合領料清單",
+          "isMasterList": true,
+          "dataFile": "data/P24E_TIMING_11.json",
+          "imageFile": "images/P24E_008A03A.png"
+        },
+        {
+          "docCode": "P24E_008A03A",
+          "title": "P24E 0 08A03A - 正時皮帶凸輪軸齒輪",
+          "category": "正時系統",
+          "dataFile": "data/P24E_008A03A.json",
+          "imageFile": "images/P24E_008A03A.png"
+        },
+        {
+          "docCode": "P24E_005A01B",
+          "title": "P24E 0 05A01B - 曲軸",
+          "category": "曲軸與油封",
+          "dataFile": "data/P24E_005A01B.json",
+          "imageFile": "images/P24E_005A01B.png"
+        },
+        {
+          "docCode": "P24E_445E10A",
+          "title": "P24E 4 45E10A - 真空幫浦",
+          "category": "真空系統",
+          "dataFile": "data/P24E_445E10A.json",
+          "imageFile": "images/P24E_445E10A.png"
+        },
+        {
+          "docCode": "P24E_001C03A",
+          "title": "P24E 0 01C03A - 汽缸本體活塞",
+          "category": "汽缸本體",
+          "dataFile": "data/P24E_001C03A.json",
+          "imageFile": "images/P24E_001C03A.png"
+        },
+        {
+          "docCode": "P24E_002A03B",
+          "title": "P24E 0 02A03B - 汽缸蓋 - 罩",
+          "category": "汽缸蓋與膨脹塞",
+          "dataFile": "data/P24E_002A03B.json",
+          "imageFile": "images/P24E_002A03B.png"
+        },
+        {
+          "docCode": "P24E_111A42B",
+          "title": "P24E 1 11A42B - 機油加註口曲軸箱通風管",
+          "category": "油汽分離器",
+          "dataFile": "data/P24E_111A42B.json",
+          "imageFile": "images/P24E_111A42B.png"
+        },
+        {
+          "docCode": "P24E_112A03A",
+          "title": "P24E 1 12A03A - 水泵襯墊出水管",
+          "category": "冷卻系統 / 水泵",
+          "dataFile": "data/P24E_112A03A.json",
+          "imageFile": "images/P24E_112A03A.png"
+        }
+      ]
+    }
+  ]
+}

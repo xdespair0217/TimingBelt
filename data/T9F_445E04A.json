@@ -1,0 +1,14 @@
+{
+  "docCode": "T9F_445E04A",
+  "serviceBoxRef": "T9F 4 45E04A",
+  "title": "真空幫浦",
+  "vehicle": "PEUGEOT 308 (T9)",
+  "engine": "EB2DTS",
+  "imageFile": "images/T9F_445E04A.png",
+  "sourcePdf": "raw_pdfs/308 (T9) - T9F 4 45E04A - 真空幫浦.pdf",
+  "parts": [
+    { "pos": "01", "partNo": "9808834880", "altPartNo": "9827166480", "name": "機械真空幫浦", "qty": 1, "type": "std", "diff": false, "note": "含 A + 2；原件 9808834880，RP 現行料號 9827166480（與 2008 A94F RP 料號共用）。" },
+    { "pos": "02", "partNo": "9801728380", "altPartNo": "9835543580", "name": "真空幫浦密封墊片", "qty": 1, "type": "diff", "diff": true, "note": "【1.2L 雙規格防呆】本圖標示 9801728380（非 BOSCH 泵）；若實車為 BOSCH 真空泵則用 9835543580，領料前務必核對實車！" },
+    { "pos": "70", "partNo": "692569", "name": "(MUL) 凸緣螺栓（直徑 6X100-30）", "qty": 3, "type": "std", "diff": false, "note": "三車共用，單車 3 支。" }
+  ]
+}

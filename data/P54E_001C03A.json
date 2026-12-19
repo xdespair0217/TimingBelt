@@ -1,0 +1,24 @@
+{
+  "docCode": "P54E_001C03A",
+  "serviceBoxRef": "P54E 0 01C03A",
+  "title": "汽缸本體活塞",
+  "vehicle": "PEUGEOT 408 (P54)",
+  "engine": "EB2ADTS",
+  "imageFile": "images/P54E_001C03A.png",
+  "sourcePdf": "raw_pdfs/408 (P54) - P54E 0 01C03A - 汽缸本體活塞.pdf",
+  "parts": [
+    { "pos": "01", "partNo": "9812003880", "name": "缸體", "qty": 1, "type": "diff", "diff": true, "note": "【1.2L 跨車型差異】408 (P54) 用 9812003880；2008 (A94F) 用 1610745380。" },
+    { "pos": "02", "partNo": "9676231880", "name": "汽缸體堵蓋（直徑 42.2 高 11.7）", "qty": 1, "type": "std", "diff": false, "note": "與 2008 (A94F) 共用。" },
+    { "pos": "04", "partNo": "9809880480", "name": "主軸承蓋螺栓（雙六角頭 M9X1,25-75,2）", "qty": 8, "type": "std", "diff": false, "note": "與 2008 (A94F) 共用，單車 8 支。" },
+    { "pos": "05", "partNo": "023308", "name": "汽缸蓋碗形堵蓋（25）", "qty": 2, "type": "std", "diff": false, "note": "與 2008 (A94F) 共用，單車 2 個。" },
+    { "pos": "06", "partNo": "9676231580", "name": "汽缸體堵蓋（直徑 77.85 高 10.4）", "qty": 1, "type": "std", "diff": false, "note": "與 2008 (A94F) 共用。" },
+    { "pos": "07", "partNo": "9833629380", "name": "汽缸體蓋板", "qty": 1, "type": "std", "diff": false, "note": "與 2008 (A94F) RP 料號 9833629380 相同。" },
+    { "pos": "08", "partNo": "030713", "name": "(MUL) 凸緣螺栓（直徑 6X100-18）", "qty": 4, "type": "std", "diff": false, "note": "與 2008 (A94F) 共用，單車 4 支。" },
+    { "pos": "09", "partNo": "9676231780", "altPartNo": "1609587680", "name": "汽缸體蓋板（總成）", "tip": "建議換總成（蓋板＋墊片）；若總成沒貨可單換 POS 10 墊片 1609587680 / 9814639380", "qty": 1, "type": "std", "diff": false, "note": "【領料建議】建議優先更換整個總成（塑膠蓋板＋墊片 9676231780）；若總成沒貨，可改單獨更換 POS 10 墊片 1609587680（RP 9814639380）。" },
+    { "pos": "10", "partNo": "9814639380", "altPartNo": "1609587680", "name": "殼體蓋板密封墊（單片）", "tip": "POS 09 總成沒貨時，可單獨更換此墊片", "qty": 1, "type": "std", "diff": false, "note": "【領料建議】原則上建議優先換 POS 09 蓋板總成 9676231780；若總成沒貨時，可改單獨更換此片密封墊（RP 9814639380，原 1609587680）。" },
+    { "pos": "11", "partNo": "9814638580", "name": "殼體蓋板密封墊", "qty": 1, "type": "std", "diff": false, "note": "與 2008 (A94F) RP 料號 9814638580 相同。" },
+    { "pos": "15", "partNo": "9812034780", "name": "導水裝置", "qty": 1, "type": "std", "diff": false, "note": "408 (P54) 新增項目。" },
+    { "pos": "70", "partNo": "7903301105", "name": "螺絲（M6X100 LG35）", "qty": 4, "type": "std", "diff": false, "note": "與 2008 (A94F) 共用，單車 4 支。" },
+    { "pos": "71", "partNo": "696836", "name": "(MUL) 銷子（14X20）", "qty": 2, "type": "std", "diff": false, "note": "與 2008 (A94F) 共用，單車 2 個。" }
+  ]
+}

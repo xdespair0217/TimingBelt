@@ -1,0 +1,131 @@
+﻿{
+    "docCode":  "T9F_TIMING_11",
+    "serviceBoxRef":  "308 EB2DTS 整合清單",
+    "title":  "308 (T9) EB2DTS 正時皮帶 11 項料號",
+    "vehicle":  "PEUGEOT 308 (T9)",
+    "engine":  "EB2DTS",
+    "imageFile":  "images/T9F_008A05A.png",
+    "parts":  [
+                  {
+                      "pos":  "01",
+                      "partNo":  "1654516080",
+                      "name":  "正時皮帶總成（6+7+8 套件）",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "diagramCode":  "T9F_008A05A",
+                      "diagramPos":  "13",
+                      "note":  "1.2L 濕式正時皮帶主套件（與 2008 / 408 共用標準件）；更換時建議同步檢查機油油底殼吸油管濾網。"
+                  },
+                  {
+                      "pos":  "02",
+                      "partNo":  "9835304280",
+                      "name":  "曲軸油封",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "diagramCode":  "T9F_005A05A",
+                      "diagramPos":  "04",
+                      "note":  "三車完全共用。拆裝曲軸皮帶盤時建議同步檢查或更換。"
+                  },
+                  {
+                      "pos":  "03",
+                      "partNo":  "9801728380",
+                      "altPartNo":  "9835543580",
+                      "name":  "真空泵墊片（BOSCH / 非 BOSCH 雙規格）",
+                      "qty":  1,
+                      "type":  "diff",
+                      "diff":  true,
+                      "diagramCode":  "T9F_445E04A",
+                      "diagramPos":  "02",
+                      "note":  "【1.2L 雙規格差異】308 (T9) 原廠圖標示 9801728380（非 BOSCH）；若實車為 BOSCH 真空泵則用 9835543580，領料前必核對實車！"
+                  },
+                  {
+                      "pos":  "04",
+                      "partNo":  "9676231780",
+                      "altPartNo":  "1609587680",
+                      "name":  "汽缸體蓋板（總成）",
+                      "tip":  "建議換總成（蓋板＋墊片）；若總成沒貨可單換 POS 10 墊片 1609587680",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "diagramCode":  "T9F_001C05A",
+                      "diagramPos":  "09",
+                      "note":  "【領料建議】建議優先更換整個總成（塑膠蓋板＋墊片 9676231780，POS 09）；若總成沒貨，可改單獨更換 POS 10 墊片 1609587680（RP 9814639380）。"
+                  },
+                  {
+                      "pos":  "05",
+                      "partNo":  "9731AQ",
+                      "name":  "密封膠",
+                      "qty":  1,
+                      "type":  "chem",
+                      "diff":  false,
+                      "note":  "原廠指定油底殼/接合面密封膠（通用化學耗材，無對應爆炸圖）。"
+                  },
+                  {
+                      "pos":  "06",
+                      "partNo":  "9802595980",
+                      "name":  "油汽分離器密封件（有橋接）",
+                      "qty":  1,
+                      "type":  "diff",
+                      "diff":  true,
+                      "diagramCode":  "T9F_111A46A",
+                      "diagramPos":  "03",
+                      "note":  "【1.2L 跨車型高風險差異】308 (T9) 與 2008 (A94F) 均為 9802595980（有橋接）；408 (P54) 為 9817643380（無橋接），切勿混領！"
+                  },
+                  {
+                      "pos":  "07",
+                      "partNo":  "6503318580",
+                      "name":  "水泵皮帶",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "diagramCode":  "T9F_112A05A",
+                      "diagramPos":  "04",
+                      "note":  "【設變沿革備忘】現行總代理新料號為 6503318580（1.2L 全車系共用標準件）；歷史舊料號：9675874180（2025-06 停售）→ 1692660480（2026-10 停售），保留紀錄供日後查核或改回時對照。"
+                  },
+                  {
+                      "pos":  "08",
+                      "partNo":  "1636264180",
+                      "name":  "煞車清洗劑 (600ML)",
+                      "qty":  3,
+                      "type":  "chem",
+                      "diff":  false,
+                      "note":  "拆裝過程清潔油漬與墊片接觸面使用（通用化學耗材，無對應爆炸圖）。"
+                  },
+                  {
+                      "pos":  "09",
+                      "partNo":  "9817665180",
+                      "name":  "螺絲—曲軸皮帶盤（M14X74）",
+                      "qty":  1,
+                      "type":  "std",
+                      "diff":  false,
+                      "diagramCode":  "T9F_005A05A",
+                      "diagramPos":  "07",
+                      "note":  "三車共用，一次性鎖緊螺絲，建議更換新品。"
+                  },
+                  {
+                      "pos":  "10",
+                      "partNo":  "9814450680",
+                      "altPartNo":  "9677885080",
+                      "name":  "汽缸蓋膨脹塞（34）",
+                      "qty":  2,
+                      "type":  "std",
+                      "diff":  false,
+                      "diagramCode":  "T9F_002A05A",
+                      "diagramPos":  "14",
+                      "note":  "原件 9677885080，RP 現行料號 9814450680（與 2008 / 408 Service Box 現行料號相同，單車 2 個）。"
+                  },
+                  {
+                      "pos":  "11",
+                      "partNo":  "9810177780",
+                      "name":  "六角螺絲（附彈性墊片）",
+                      "qty":  6,
+                      "type":  "std",
+                      "diff":  false,
+                      "diagramCode":  "T9F_005A05A",
+                      "diagramPos":  "70",
+                      "note":  "曲軸皮帶盤周邊固定用附彈性墊片六角頭螺栓（單車 6 支，三車共用標準件）。"
+                  }
+              ]
+}

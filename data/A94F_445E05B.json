@@ -1,0 +1,14 @@
+{
+  "docCode": "A94F_445E05B",
+  "serviceBoxRef": "A94F 4 45E05B",
+  "title": "真空幫浦",
+  "vehicle": "PEUGEOT 2008 (A94F)",
+  "engine": "EB2DT",
+  "imageFile": "images/A94F_445E05B.png",
+  "sourcePdf": "raw_pdfs/2008 (A94F) - A94F 4 45E05B - 真空幫浦.pdf",
+  "parts": [
+    { "pos": "01", "partNo": "9812535980", "altPartNo": "9827166480", "name": "機械真空幫浦", "qty": 1, "type": "std", "diff": false, "note": "含 A + 2；原件 9812535980，RP 替代料號 9827166480。" },
+    { "pos": "02", "partNo": "9801728380", "altPartNo": "9835543580", "name": "真空幫浦密封墊片", "qty": 1, "type": "diff", "diff": true, "note": "【差異說明/需核對實車】不同年份 / DAM 號碼對應不同形狀之真空泵墊片（本圖標示 9801728380，既有清單為 9835543580），領料前務必核對實車與爆炸圖外型。" },
+    { "pos": "70", "partNo": "692569", "name": "(MUL) 凸緣螺栓（直徑 6X100-30）", "qty": 3, "type": "std", "diff": false, "note": "規格：直徑 6X100-30，單車 3 支。" }
+  ]
+}

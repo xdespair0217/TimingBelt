@@ -1,0 +1,15 @@
+{
+  "docCode": "P54E_111A43A",
+  "serviceBoxRef": "P54E 1 11A43A",
+  "title": "機油加註口曲軸箱通風管",
+  "vehicle": "PEUGEOT 408 (P54)",
+  "engine": "EB2ADTS",
+  "imageFile": "images/P54E_111A43A.png",
+  "sourcePdf": "raw_pdfs/408 (P54) - P54E 1 11A43A - 機油加註口曲軸箱通風管.pdf",
+  "parts": [
+    { "pos": "02", "partNo": "9849189680", "name": "油蒸氣分離器", "qty": 1, "type": "diff", "diff": true, "note": "【1.2L 跨車型差異】408 (P54) 用 9849189680；2008 (A94F) 用 9808923780。" },
+    { "pos": "03", "partNo": "9817643380", "name": "油汽分離器密封件（無橋接）", "qty": 1, "type": "diff", "diff": true, "note": "【1.2L 跨車型高風險差異】408 (P54) 為 9817643380（無橋接型）；2008 (A94F) 為 9802595980（有橋接型），切勿混用！" },
+    { "pos": "04", "partNo": "9675477380", "name": "引擎機油加註口蓋", "qty": 1, "type": "std", "diff": false, "note": "與 2008 (A94F) 共用。" },
+    { "pos": "70", "partNo": "692545", "name": "(MUL) 凸緣螺栓（DIAM 6X100-25）", "qty": 16, "type": "std", "diff": false, "note": "與 2008 (A94F) 共用，單車 16 支。" }
+  ]
+}
