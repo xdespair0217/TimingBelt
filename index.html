@@ -34,9 +34,18 @@
       font-family: "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
       background: var(--bg-main);
       color: var(--text-main);
-      min-height: 100vh;
+      height: 100vh;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
+    }
+
+    @media (max-width: 1100px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+      }
     }
 
     /* 頂部控制列 */
@@ -197,6 +206,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      min-height: 0;
     }
 
     .panel-header {
@@ -409,14 +419,15 @@
       border-color: rgba(239, 68, 68, 0.45);
     }
 
-    /* 右側圖解與爆炸圖區（固定式，無燈箱彈窗） */
+    /* 右側圖解與爆炸圖區（固定外框不捲動，僅中間圖片區可捲動） */
     .visual-body {
       padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       flex: 1;
-      overflow-y: auto;
+      min-height: 0;
+      overflow: hidden;
     }
 
     .diagram-locator {
@@ -469,8 +480,8 @@
       background: #0d1218;
       border: 1px solid var(--border-amber);
       border-radius: 6px;
-      min-height: 340px;
-      max-height: 460px;
+      flex: 1;
+      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -480,15 +491,74 @@
     .diagram-stage.has-image {
       background: #f8fafc;
       align-items: flex-start;
-      justify-content: center;
+      justify-content: flex-start;
       padding: 8px;
+    }
+
+    .diagram-stage.can-pan {
+      cursor: grab;
+      user-select: none;
+    }
+
+    .diagram-stage.panning {
+      cursor: grabbing;
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+
+    .zoom-group button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 3px 8px;
+      cursor: pointer;
+      font-family: Consolas, "Microsoft JhengHei", monospace;
+    }
+
+    .zoom-group button:hover {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-amber);
+    }
+
+    .zoom-group button.zoom-val {
+      color: var(--accent-amber);
+      font-weight: 700;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      min-width: 48px;
+    }
+
+    .diagram-crop-wrap {
+      overflow: hidden;
+      display: inline-block;
+      width: 100%;
+      line-height: 0;
+      flex-shrink: 0;
+    }
+
+    .diagram-crop-wrap.zoomed {
+      max-width: none;
+      width: 170%;
     }
 
     .diagram-canvas {
       position: relative;
-      display: inline-block;
-      max-width: 100%;
+      display: block;
+      width: 100%;
       line-height: 0;
+    }
+
+    /* 裁切 Service Box A4 爆炸圖下方約 35% 純白留白，同時保留原圖座標系讓紅圈不跑位 */
+    .diagram-canvas.servicebox-crop {
+      margin-bottom: -48%;
     }
 
     .diagram-canvas.zoomed {
@@ -505,6 +575,8 @@
       width: 100%;
       height: auto;
       display: block;
+      -webkit-user-drag: none;
+      user-select: none;
     }
 
     .pos-marker {
@@ -568,6 +640,7 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
+      flex-shrink: 0;
     }
 
     .detail-card.is-diff {
@@ -621,11 +694,12 @@
       border: 1px dashed var(--border);
       background: #0f141b;
       border-radius: 6px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       text-align: center;
       font-size: 12px;
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1.5;
+      flex-shrink: 0;
     }
 
     .photo-slot code {
@@ -727,6 +801,7 @@
       gap: 12px;
       padding: 14px 18px;
       min-height: 0;
+      overflow-y: auto;
     }
 
     .compare-toolbar {
@@ -1262,17 +1337,24 @@
 
     .lightbox-img-wrap {
       position: relative;
+      display: inline-block;
+      line-height: 0;
       max-width: 92vw;
       max-height: 82vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    }
+
+    #lightboxMarkerLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
     }
 
     .lightbox-img-wrap img {
       max-width: 92vw;
       max-height: 82vh;
-      object-fit: contain;
+      width: auto;
+      height: auto;
+      display: block;
       border-radius: 8px;
       border: 2px solid var(--border-amber);
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.75);
@@ -1292,7 +1374,7 @@
     }
 
     @media print {
-      body { background: #fff !important; }
+      body { background: #fff !important; height: auto !important; overflow: visible !important; }
       header, .main-tabs, .vehicle-banner, #homeView, #guideView, #compareView, #memoView, #heroLightbox,
       #quoteView .compare-toolbar, #quoteView .compare-table-panel,
       #quoteView .quote-summary-bar, .quote-sheet-actions, .toast {
@@ -1395,15 +1477,16 @@
     </div>
   </section>
 
-  <!-- 燈箱放大視窗（點擊首頁主圖開啟，點背景或按 ESC 關閉） -->
+  <!-- 燈箱放大視窗（首頁主圖與右側爆炸圖/實拍圖共用，點背景或按 ESC 關閉） -->
   <div id="heroLightbox" class="lightbox-overlay hidden" onclick="closeHeroLightbox(event)">
-    <div class="lightbox-img-wrap" onclick="event.stopPropagation()">
+    <div class="lightbox-img-wrap" id="lightboxImgWrap" onclick="event.stopPropagation()">
       <img id="lightboxImg" src="" alt="放大預覽" />
+      <div id="lightboxMarkerLayer"></div>
     </div>
     <div class="lightbox-bar" onclick="event.stopPropagation()">
-      <button class="pill" onclick="stepHeroLightbox(-1)">◀ 上一張</button>
+      <button class="pill" id="lbPrevBtn" onclick="stepHeroLightbox(-1)">◀ 上一張</button>
       <span id="lightboxCaption" style="font-weight:700; padding:0 6px;"></span>
-      <button class="pill" onclick="stepHeroLightbox(1)">下一張 ▶</button>
+      <button class="pill" id="lbNextBtn" onclick="stepHeroLightbox(1)">下一張 ▶</button>
       <button class="pill" style="border-color:#ef4444; color:#fca5a5;" onclick="closeHeroLightbox()">✕ 關閉 (ESC)</button>
     </div>
   </div>
@@ -1446,7 +1529,12 @@
         <div class="view-tabs">
           <button class="pill active" id="tabExploded" onclick="switchView('exploded')">對應爆炸圖</button>
           <button class="pill" id="tabPhoto" onclick="switchView('photo')">單件實拍對比</button>
-          <button class="pill" id="btnZoom" onclick="toggleZoom()">原圖縮放：100%</button>
+          <div class="zoom-group" title="滾輪可直接縮放，放大後可按住左鍵拖曳移動">
+            <button onclick="adjustZoom(-20)" title="縮小">－</button>
+            <button class="zoom-val" id="btnZoom" onclick="resetZoom()" title="點此重設回 100%">100%</button>
+            <button onclick="adjustZoom(20)" title="放大">＋</button>
+          </div>
+          <button class="pill" onclick="openCurrentDiagramLightbox()" style="border-color:var(--accent-amber); color:#fde68a;" title="彈出全螢幕燈箱檢視目前圖片">🔍 燈箱放大</button>
           <button class="pill" id="btnCalibrate" onclick="toggleCalibrate()" title="開啟後直接點圖面即可移動紅圈並自動存檔">🎯 校正定位點</button>
           <button class="pill hidden" id="btnCopyCoords" onclick="copyCalibratedCoords()" style="border-color:#38bdf8; color:#7dd3fc;">📋 複製校正座標</button>
         </div>
@@ -1650,7 +1738,7 @@
     let currentFilter = "all";
     let selectedPos = null;
     let currentView = "exploded";
-    let isZoomed = false;
+    let zoomScale = 100; // 60% ~ 300% 自由縮放
 
     /* ============================================================
        Google 試算表即時雲端庫存 / 儲位 / 訂價串接
@@ -1977,7 +2065,7 @@
       currentModule = currentVehicle.modules.find(m => m.docCode === docCode) || currentVehicle.modules[0];
       currentDataset = await loadJson(currentModule.dataFile, FALLBACK_DATASETS[currentModule.dataFile]);
       currentFilter = "all";
-      isZoomed = false;
+      zoomScale = 100;
       updateZoomButton();
       const parts = currentDataset.parts || [];
       if (targetPos && parts.some(p => String(p.pos) === String(targetPos))) {
@@ -2087,12 +2175,70 @@
       renderVisual();
     }
 
-    function toggleZoom() {
-      isZoomed = !isZoomed;
-      updateZoomButton();
-      const canvas = document.querySelector("#diagramStage .diagram-canvas");
-      if (canvas) canvas.classList.toggle("zoomed", isZoomed);
+    function adjustZoom(delta) {
+      zoomScale = Math.min(300, Math.max(60, zoomScale + delta));
+      applyZoomToStage();
     }
+
+    function resetZoom() {
+      zoomScale = 100;
+      applyZoomToStage();
+    }
+
+    function applyZoomToStage() {
+      updateZoomButton();
+      const stage = document.getElementById("diagramStage");
+      const target = stage.querySelector(".diagram-crop-wrap") || stage.querySelector(".diagram-canvas");
+      if (target) {
+        target.style.width = `${zoomScale}%`;
+        target.style.maxWidth = "none";
+      }
+      stage.classList.toggle("can-pan", zoomScale > 100 && !isCalibrating);
+    }
+
+    function updateZoomButton() {
+      const btn = document.getElementById("btnZoom");
+      if (btn) btn.textContent = `${zoomScale}%`;
+    }
+
+    // 綁定圖片框內「滑鼠滾輪自由縮放」＋「左鍵按住拖曳平移」
+    (function setupDiagramPanAndZoom() {
+      let dragging = false;
+      let startX = 0, startY = 0, startLeft = 0, startTop = 0;
+      const stage = document.getElementById("diagramStage");
+      if (!stage) return;
+
+      stage.addEventListener("wheel", (e) => {
+        if (!stage.querySelector("img.diagram-img")) return;
+        e.preventDefault();
+        const step = e.deltaY < 0 ? 15 : -15;
+        adjustZoom(step);
+      }, { passive: false });
+
+      stage.addEventListener("mousedown", (e) => {
+        if (e.button !== 0 || isCalibrating || zoomScale <= 100) return;
+        if (!stage.querySelector("img.diagram-img")) return;
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        startLeft = stage.scrollLeft;
+        startTop = stage.scrollTop;
+        stage.classList.add("panning");
+        e.preventDefault();
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!dragging) return;
+        stage.scrollLeft = startLeft - (e.clientX - startX);
+        stage.scrollTop = startTop - (e.clientY - startY);
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (!dragging) return;
+        dragging = false;
+        stage.classList.remove("panning");
+      });
+    })();
 
     // 原廠爆炸圖 POS 編號百分比座標表（依 docCode:pos 對應，縮放時自動等比定位）
     const DIAGRAM_POS_COORDS = {
@@ -2121,17 +2267,17 @@
       "A94F_112A04A:02": { x: 41.8, y: 47.4 },
       "A94F_112A04A:03": { x: 26.8, y: 37.5 },
       // 408 (P54)
-      "P54E_008A03A:13": { x: 32.0, y: 54.8 },
+      "P54E_008A03A:13": { x: 32.0, y: 54.0 },
       "P54E_008A03A:05": { x: 29.2, y: 34.8 },
       "P54E_008A03A:06": { x: 21.3, y: 25.8 },
       "P54E_008A03A:07": { x: 26.5, y: 50.6 },
       "P54E_008A03A:08": { x: 23.2, y: 39.4 },
-      "P54E_005A03A:04": { x: 34.2, y: 37.5 },
+      "P54E_005A03A:04": { x: 34.3, y: 29.5 },
       "P54E_005A03A:07": { x: 21.5, y: 14.0 },
-      "P54E_005A03A:70": { x: 18.8, y: 21.0 },
+      "P54E_005A03A:70": { x: 16.9, y: 21.4 },
       "P54E_445E01A:02": { x: 14.8, y: 28.2 },
       "P54E_445E01A:01": { x: 40.5, y: 18.5 },
-      "P54E_001C03A:09": { x: 55.2, y: 34.0 },
+      "P54E_001C03A:09": { x: 55.1, y: 31.9 },
       "P54E_001C03A:07": { x: 37.2, y: 33.8 },
       "P54E_002A03A:14": { x: 26.0, y: 34.8 },
       "P54E_002A03A:02": { x: 46.8, y: 55.2 },
@@ -2141,12 +2287,12 @@
       "P54E_112A03A:01": { x: 47.6, y: 51.0 },
       "P54E_112A03A:02": { x: 41.8, y: 47.4 },
       // 308 (T9)
-      "T9F_008A05A:13": { x: 35.5, y: 54.0 },
+      "T9F_008A05A:13": { x: 36.3, y: 53.7 },
       "T9F_008A05A:05": { x: 17.0, y: 30.0 },
       "T9F_008A05A:06": { x: 42.5, y: 38.2 },
       "T9F_008A05A:07": { x: 26.5, y: 50.8 },
       "T9F_008A05A:08": { x: 21.8, y: 37.6 },
-      "T9F_005A05A:04": { x: 34.4, y: 30.8 },
+      "T9F_005A05A:04": { x: 34.3, y: 29.8 },
       "T9F_005A05A:07": { x: 21.5, y: 14.0 },
       "T9F_005A05A:70": { x: 18.0, y: 22.8 },
       "T9F_445E04A:02": { x: 35.6, y: 39.6 },
@@ -2159,7 +2305,7 @@
       "T9F_112A05A:04": { x: 65.4, y: 45.4 },
       "T9F_112A05A:01": { x: 47.5, y: 51.0 },
       // 208 (A9F)
-      "A9F_008A22A:13": { x: 35.5, y: 52.0 },
+      "A9F_008A22A:13": { x: 35.6, y: 51.4 },
       "A9F_008A22A:05": { x: 17.0, y: 30.0 },
       "A9F_008A22A:06": { x: 42.5, y: 38.2 },
       "A9F_008A22A:07": { x: 26.5, y: 50.8 },
@@ -2177,17 +2323,17 @@
       "A9F_112A22A:04": { x: 65.4, y: 45.4 },
       "A9F_112A22A:01": { x: 47.5, y: 51.0 },
       // 2008 二代 (P24E)
-      "P24E_008A03A:13": { x: 32.0, y: 54.8 },
+      "P24E_008A03A:13": { x: 32.0, y: 54.0 },
       "P24E_008A03A:05": { x: 29.2, y: 34.8 },
       "P24E_008A03A:06": { x: 21.3, y: 25.8 },
       "P24E_008A03A:07": { x: 26.5, y: 50.6 },
       "P24E_008A03A:08": { x: 23.2, y: 39.4 },
-      "P24E_005A01B:04": { x: 34.2, y: 37.5 },
+      "P24E_005A01B:04": { x: 34.3, y: 29.5 },
       "P24E_005A01B:07": { x: 21.5, y: 14.0 },
-      "P24E_005A01B:70": { x: 18.8, y: 21.0 },
+      "P24E_005A01B:70": { x: 16.9, y: 21.4 },
       "P24E_445E10A:02": { x: 20.0, y: 40.8 },
       "P24E_445E10A:01": { x: 58.2, y: 27.2 },
-      "P24E_001C03A:09": { x: 55.2, y: 34.0 },
+      "P24E_001C03A:09": { x: 55.1, y: 31.9 },
       "P24E_001C03A:10": { x: 52.0, y: 30.2 },
       "P24E_002A03B:14": { x: 26.0, y: 34.8 },
       "P24E_002A03B:02": { x: 46.8, y: 55.2 },
@@ -2250,12 +2396,6 @@
       return customCoords[k1] || customCoords[k2] || DIAGRAM_POS_COORDS[k1] || DIAGRAM_POS_COORDS[k2] || null;
     }
 
-    function updateZoomButton() {
-      const btn = document.getElementById("btnZoom");
-      btn.textContent = isZoomed ? "原圖縮放：170%" : "原圖縮放：100%";
-      btn.classList.toggle("active", isZoomed);
-    }
-
     function renderVisual() {
       const parts = currentDataset.parts || [];
       const item = parts.find(p => String(p.pos) === selectedPos) || parts[0];
@@ -2302,7 +2442,9 @@
         stage.classList.add("has-image");
         stage.innerHTML = "";
         const canvas = document.createElement("div");
-        canvas.className = `diagram-canvas ${isZoomed ? "zoomed" : ""}`;
+        canvas.className = "diagram-canvas";
+        canvas.style.width = `${zoomScale}%`;
+        canvas.style.maxWidth = "none";
         const img = document.createElement("img");
         img.src = photoJpg;
         img.alt = `${item.name} (${item.partNo}) 實拍圖`;
@@ -2327,8 +2469,13 @@
         if (resolved && resolved.imageFile) {
           stage.classList.add("has-image");
           stage.innerHTML = "";
+          const cropWrap = document.createElement("div");
+          cropWrap.className = "diagram-crop-wrap";
+          cropWrap.style.width = `${zoomScale}%`;
+          cropWrap.style.maxWidth = "none";
+
           const canvas = document.createElement("div");
-          canvas.className = `diagram-canvas ${isZoomed ? "zoomed" : ""} ${isCalibrating ? "calibrating" : ""}`;
+          canvas.className = `diagram-canvas servicebox-crop ${isCalibrating ? "calibrating" : ""}`;
 
           if (isCalibrating) {
             canvas.onclick = (e) => {
@@ -2368,7 +2515,9 @@
             canvas.appendChild(marker);
           }
 
-          stage.appendChild(canvas);
+          cropWrap.appendChild(canvas);
+          stage.appendChild(cropWrap);
+          stage.classList.toggle("can-pan", zoomScale > 100 && !isCalibrating);
         } else {
           // 無對應爆炸圖（如密封膠、煞車清洗劑等耗材）→ 自動直接顯示單件實拍圖！
           renderPartPhoto(`
@@ -2556,16 +2705,50 @@
       { src: "images/hero_timing_diagram.png", caption: "圖二：1.2L 正時皮帶零件對照示意圖" }
     ];
     let currentLightboxIdx = 0;
+    let lightboxMode = "hero"; // "hero" | "diagram"
 
     function openHeroLightbox(idx) {
+      lightboxMode = "hero";
       currentLightboxIdx = idx;
       const item = HERO_IMAGES[idx];
-      document.getElementById("lightboxImg").src = item.src;
+      const imgEl = document.getElementById("lightboxImg");
+      imgEl.src = item.src;
+      imgEl.style.background = "#0b0f14";
+      document.getElementById("lightboxMarkerLayer").innerHTML = "";
+      document.getElementById("lbPrevBtn").classList.remove("hidden");
+      document.getElementById("lbNextBtn").classList.remove("hidden");
       document.getElementById("lightboxCaption").textContent = `${item.caption} (${idx + 1}/${HERO_IMAGES.length})`;
       document.getElementById("heroLightbox").classList.remove("hidden");
     }
 
+    function openCurrentDiagramLightbox() {
+      const stageImg = document.querySelector("#diagramStage img.diagram-img");
+      if (!stageImg || !stageImg.src) {
+        showToast("目前沒有可放大的圖片");
+        return;
+      }
+      lightboxMode = "diagram";
+      const imgEl = document.getElementById("lightboxImg");
+      imgEl.src = stageImg.src;
+      imgEl.style.background = "#f8fafc";
+      const markerLayer = document.getElementById("lightboxMarkerLayer");
+      markerLayer.innerHTML = "";
+
+      // 若目前圖面上有紅橘定位圈，燈箱放大時同步保留顯示
+      const existingMarker = document.querySelector("#diagramStage .pos-marker");
+      if (existingMarker) {
+        const clone = existingMarker.cloneNode(true);
+        markerLayer.appendChild(clone);
+      }
+
+      document.getElementById("lbPrevBtn").classList.add("hidden");
+      document.getElementById("lbNextBtn").classList.add("hidden");
+      document.getElementById("lightboxCaption").textContent = stageImg.alt || "零件圖片放大檢視";
+      document.getElementById("heroLightbox").classList.remove("hidden");
+    }
+
     function stepHeroLightbox(delta) {
+      if (lightboxMode !== "hero") return;
       const next = (currentLightboxIdx + delta + HERO_IMAGES.length) % HERO_IMAGES.length;
       openHeroLightbox(next);
     }
